@@ -1,0 +1,58 @@
+import './styles.css';
+import { motion } from '../config/motion.js';
+import { getContent } from '../shared/i18n.js';
+import { shouldUseStatic3D, isReducedMotion } from '../shared/motion-utils.js';
+
+function shell() {
+  const c = getContent();
+  const lite = shouldUseStatic3D();
+  return `<section class="hero-experience ${lite ? 'hero-static' : ''}" style="height:${lite ? 'auto' : `${motion.hero.heightVh}vh`}" aria-label="${c.hero.eyebrow}">
+    <div class="hero-sticky">
+      ${lite ? '<div class="hero-static-art" aria-hidden="true"></div>' : '<canvas id="hero-canvas" aria-hidden="true"></canvas>'}
+      <div class="hero-identity"><p class="eyebrow">${c.hero.eyebrow}</p><p class="hero-name">${c.identity.name}</p><p class="role">${c.hero.role}</p></div>
+      <div class="hero-caption">${c.hero.chapters.map((chapter, index) => `<div class="hero-caption-item ${lite || index === 0 ? 'active' : ''}" data-caption="${index}"><span>${chapter.label}</span><p>${chapter.caption}</p>${chapter.id === 'bars' ? '<div class="hero-data-note" data-factor-note hidden></div>' : ''}</div>`).join('')}</div>
+      ${lite ? '' : `<a class="hero-skip" href="#about">${c.hero.skip}</a><nav class="hero-chapters" aria-label="${c.hero.eyebrow}">${c.hero.chapters.map((chapter, index) => `<button class="hero-chapter ${index === 0 ? 'active' : ''}" type="button" data-chapter="${index}" aria-label="${chapter.label}"></button>`).join('')}</nav><div class="hero-scroll">${c.hero.scroll} ↓</div>`}
+      <div class="hero-final"><h2>${c.hero.tagline}</h2><a class="button" href="/desk/">${c.hero.enterDesk}</a></div>
+    </div>
+  </section>`;
+}
+
+export function initHero() {
+  const root = document.querySelector('#hero-root');
+  root.innerHTML = shell();
+  const hero = root.querySelector('.hero-experience');
+  let scene;
+  let cancelled = false;
+  window.__HERO_READY__ = false;
+  window.__SCENE_READY__ = false;
+
+  const updateChapter = (index) => {
+    root.querySelectorAll('[data-caption]').forEach((caption) => caption.classList.toggle('active', Number(caption.dataset.caption) === Math.min(index, 3)));
+    root.querySelectorAll('[data-chapter]').forEach((button) => button.classList.toggle('active', Number(button.dataset.chapter) === Math.min(index, 3)));
+    root.querySelector('.hero-final')?.classList.toggle('active', index >= 4);
+  };
+
+  root.querySelectorAll('[data-chapter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = getContent().hero.chapters[Number(button.dataset.chapter)].id;
+      const start = motion.hero.chapters[id][0];
+      const scrollable = hero.offsetHeight - innerHeight;
+      scrollTo({ top: hero.offsetTop + scrollable * start, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+    });
+  });
+
+  if (!shouldUseStatic3D()) {
+    import('./HeroScene.js').then(({ HeroScene }) => {
+      if (cancelled) return;
+      scene = new HeroScene(root.querySelector('#hero-canvas'), hero, updateChapter);
+    }).catch((error) => {
+      console.error('Hero scene failed; switching to static content.', error);
+      window.__SCENE_ERROR__ = error.message;
+      root.innerHTML = shell();
+    });
+  } else {
+    window.__SCENE_READY__ = true;
+  }
+
+  return () => { cancelled = true; scene?.dispose(); root.innerHTML = ''; };
+}
