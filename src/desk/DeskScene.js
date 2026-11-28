@@ -4,6 +4,7 @@ import { CSS3DRenderer, CSS3DObject } from 'three/addons/renderers/CSS3DRenderer
 import gsap from 'gsap';
 import { motion } from '../config/motion.js';
 import { createPlaceholderDesk } from './placeholder.js';
+import { loadOptionalDeskModel } from './model-loader.js';
 
 export class DeskScene {
   constructor(canvas, cssRoot, { onAction = () => {}, onHover = () => {} } = {}) {
@@ -60,6 +61,25 @@ export class DeskScene {
     this.clock = new THREE.Clock();
     this.tick = this.tick.bind(this);
     this.tick();
+  }
+
+  async loadAvailableModel() {
+    const { model, source } = await loadOptionalDeskModel(this.model);
+    if (model !== this.model) {
+      const previous = this.model.root;
+      this.scene.remove(previous);
+      previous.traverse((object) => { object.geometry?.dispose(); object.material?.dispose?.(); });
+      this.model = model;
+      this.scene.add(model.root);
+      for (const object of [this.scene.getObjectByName('monitor_screen_cutout'), this.screen]) {
+        object.position.copy(model.screenAnchor.position);
+        object.position.z += object === this.screen ? 0.025 : 0.01;
+      }
+      this.steam.position.copy(model.steamAnchor.position);
+      this.hits = ['monitor', 'hit_coin', 'hit_notebook', 'hit_mug', 'hit_lamp'].map((name) => model.root.getObjectByName(name));
+      this.setState(this.state);
+    }
+    window.__DESK_MODEL_SOURCE__ = source;
   }
 
   createMonitor() {

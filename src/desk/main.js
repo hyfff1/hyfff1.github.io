@@ -83,6 +83,7 @@ if (shouldUseStatic3D()) {
         hover.textContent = labels()[key] || '';
       },
     });
+    await scene.loadAvailableModel();
     const remaining = Math.max(0, motion.desk.loading.minMs - (performance.now() - startedAt));
     await new Promise((resolve) => setTimeout(resolve, remaining));
     loading.hidden = true;

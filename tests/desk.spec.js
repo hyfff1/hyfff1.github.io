@@ -5,6 +5,7 @@ test('desk loads named placeholder scene, enters monitor, and returns with Escap
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/desk/');
   await page.waitForFunction(() => window.__DESK_READY__ === true);
+  expect(await page.evaluate(() => window.__DESK_MODEL_SOURCE__)).toBe('placeholder');
   await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'IDLE');
   await page.getByRole('button', { name: 'Click anywhere to begin' }).click();
   await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'DESK');
