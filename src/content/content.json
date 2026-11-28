@@ -1,0 +1,392 @@
+{
+  "en": {
+    "identity": {
+      "name": "LAM Wan Fung (Eric)",
+      "shortName": "LWF",
+      "role": "Decision Analytics · FinTech · AI Agents",
+      "tagline": "Building data and AI-agent tools for better financial decisions.",
+      "location": "Hong Kong",
+      "email": "ab62211669@gmail.com",
+      "github": "https://github.com/hyfff1",
+      "linkedin": ""
+    },
+    "meta": {
+      "title": "LAM Wan Fung (Eric) — Decision Analytics · FinTech · AI Agents",
+      "description": "HKUST Decision Analytics student building data and AI-agent tools for better financial decisions."
+    },
+    "nav": {
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "education": "Education",
+      "contact": "Contact",
+      "desk": "Enter my 3D desk →",
+      "classic": "Classic view",
+      "language": "Language",
+      "primary": "Primary navigation"
+    },
+    "hero": {
+      "eyebrow": "Decision under uncertainty",
+      "role": "Decision Analytics · FinTech · AI Agents",
+      "tagline": "Building data and AI-agent tools for better financial decisions.",
+      "scroll": "Scroll to explore",
+      "skip": "Skip animation ↓",
+      "enterDesk": "Enter my 3D desk →",
+      "sampleData": "Sample data",
+      "dataUpdated": "Data updated {date}",
+      "chapters": [
+        { "id": "coin", "label": "01 · Money", "caption": "How money moves under stress." },
+        { "id": "network", "label": "02 · People", "caption": "How one rumor turns into a run." },
+        { "id": "bars", "label": "03 · Data", "caption": "A US-equity factor study that updates itself every week." },
+        { "id": "surface", "label": "04 · Decision", "caption": "Finding the best move under uncertainty." }
+      ]
+    },
+    "about": {
+      "kicker": "About",
+      "title": "Decisions start with better questions.",
+      "lead": "I am a second-year BEng in Decision Analytics student at HKUST. I work across financial research, data systems, and AI agents, turning ambiguous problems into tools that can be tested, explained, and used.",
+      "locationLabel": "Based in",
+      "languagesLabel": "Languages",
+      "languages": "Cantonese · Mandarin · English",
+      "skillsLabel": "Capabilities",
+      "skills": [
+        { "name": "Finance & Quant", "items": "Factor research · IC/IR · Cost-aware backtests — see US Equity Factor Research" },
+        { "name": "Data", "items": "Python · SQL · SQLite · Pandas · R — see Non-JUPAS Database" },
+        { "name": "AI Agents", "items": "Natural-language workflows · Agent automation · Prompt design — see Video Automation" }
+      ]
+    },
+    "experience": {
+      "kicker": "Experience",
+      "title": "Selected work",
+      "items": [
+        {
+          "date": "Aug 2026",
+          "type": "Internal decision tool",
+          "title": "Non-JUPAS Admissions Database",
+          "bullets": [
+            "Cleaned and structured [待填] Telegram admissions records into SQLite, covering university, programme, CGPA, and offer status.",
+            "Built an invite-gated Chinese natural-language query system with FastAPI; [待填] advisers tested the workflow.",
+            "Added sample-size, median, range, and trend views to make admissions comparisons more explainable."
+          ]
+        },
+        {
+          "date": "Sep 2026",
+          "type": "Workflow automation",
+          "title": "Daily Short-Video Automation",
+          "bullets": [
+            "Built a reusable Python and FFmpeg pipeline for vertical conversion, face masking, audio mixing, trimming, covers, and publishing copy.",
+            "Reduced production time from [待填] minutes to [待填] minutes per video while adding black-frame, blur, and audio checks."
+          ]
+        },
+        {
+          "date": "Feb 2025",
+          "type": "Virtual internship · Remote",
+          "title": "HSBC · Wealth and Personal Banking",
+          "bullets": [
+            "Completed a virtual-internship simulation focused on high-net-worth client service and investment recommendations.",
+            "Matched simulated client objectives, risk tolerance, and restrictions to suitable investment proposals."
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "kicker": "Projects",
+      "title": "Research you can inspect.",
+      "subtitle": "Problem, method, evidence, and limitations—not just a demo screenshot.",
+      "problem": "Problem",
+      "approach": "Approach",
+      "results": "Results",
+      "link": "Inspect repository ↗",
+      "disclaimer": "For research only. Not investment advice.",
+      "items": [
+        {
+          "tag": "Quantitative research",
+          "title": "US Equity Factor Research Pipeline",
+          "problem": "How can weekly factor research stay reproducible, cost-aware, and honest about out-of-sample performance?",
+          "approach": "Automates weekly data collection, financially motivated factors, IC/IR analysis, rolling selection, and cost-aware backtests against VOO.",
+          "metrics": [
+            { "label": "Out-of-sample IC", "value": "[待填]" },
+            { "label": "Information ratio", "value": "[待填]" },
+            { "label": "Portfolio vs VOO", "value": "[待填]" }
+          ],
+          "tech": ["Python", "Pandas", "Out-of-sample", "Backtest"],
+          "url": "https://github.com/hyfff1/quant-factor-weekly",
+          "image": ""
+        },
+        {
+          "tag": "Data systems",
+          "title": "School Club Database System",
+          "problem": "Repetitive club statistics consumed time that could be spent on actual decisions.",
+          "approach": "Led a five-person team, designed core relational tables, and implemented CRUD, joins, and batch import/export in SQL.",
+          "metrics": [
+            { "label": "Time per statistical task", "value": "2h → 10min" },
+            { "label": "Team size", "value": "5" }
+          ],
+          "tech": ["SQL", "Database design", "Data modelling"],
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    "education": {
+      "kicker": "Education",
+      "title": "Foundations",
+      "items": [
+        { "date": "Expected 2029", "school": "The Hong Kong University of Science and Technology", "degree": "BEng in Decision Analytics" },
+        { "date": "HKCC · PolyU", "school": "Hong Kong Community College", "degree": "Associate in Statistics and Data Science" }
+      ]
+    },
+    "contact": {
+      "kicker": "Contact",
+      "title": "Let’s build a better decision tool.",
+      "lead": "For fintech opportunities, research collaboration, or a closer look at any project, get in touch.",
+      "email": "Email Eric ↗",
+      "github": "GitHub ↗",
+      "linkedin": "LinkedIn ↗",
+      "resumeEn": "English résumé ↓",
+      "resumeCn": "中文简历 ↓",
+      "note": "Open to Decision Analytics, FinTech, data, and AI-agent opportunities."
+    },
+    "footer": { "rights": "© 2026 LAM Wan Fung (Eric)" },
+    "desk": {
+      "title": "LWF — 3D Desk",
+      "loading": "Preparing the room",
+      "clickStart": "Click anywhere to begin",
+      "hint": "Drag to observe · Click the monitor to enter",
+      "back": "Back to desk",
+      "monitor": "Projects",
+      "coin": "Stablecoin simulator",
+      "notebook": "Education",
+      "mug": "Contact",
+      "lamp": "Toggle lamp",
+      "sound": "Sound off",
+      "loadingError": "The 3D room could not be loaded. You can still use the classic view."
+    },
+    "os": {
+      "boot": "LWF-OS",
+      "start": "Start",
+      "close": "Close window",
+      "minimize": "Minimize window",
+      "download": "Download résumé",
+      "reportUnavailable": "The weekly report is temporarily unavailable.",
+      "runsimTitle": "Stablecoin Run Simulator",
+      "runsimBody": "In development. The browser version will let you explore rumor credibility, cash reserves, and clarification timing over a 72-hour run.",
+      "terminalHint": "Type help to list commands.",
+      "unknown": "Unknown command. Type help.",
+      "apps": {
+        "about": "About me",
+        "experience": "Experience",
+        "projects": "Projects",
+        "report": "Factor weekly",
+        "runsim": "Run simulator",
+        "resume": "Résumé.pdf",
+        "terminal": "Terminal",
+        "contact": "Contact",
+        "education": "Education"
+      },
+      "terminal": {
+        "help": "help · about · projects · contact · clear · lang · sudo hire-eric",
+        "about": "HKUST Decision Analytics student building data and AI-agent tools for finance.",
+        "projects": "US Equity Factor Research · Non-JUPAS Database · School Club Database",
+        "contact": "ab62211669@gmail.com · github.com/hyfff1",
+        "lang": "Language switched.",
+        "cleared": "Terminal cleared."
+      }
+    }
+  },
+  "zh": {
+    "identity": {
+      "name": "LAM Wan Fung (Eric)",
+      "shortName": "LWF",
+      "role": "Decision Analytics · FinTech · AI Agents",
+      "tagline": "用数据和 AI Agent，做更好的金融决策。",
+      "location": "香港",
+      "email": "ab62211669@gmail.com",
+      "github": "https://github.com/hyfff1",
+      "linkedin": ""
+    },
+    "meta": {
+      "title": "LAM Wan Fung (Eric) — Decision Analytics · FinTech · AI Agents",
+      "description": "香港科技大学决策分析学生，用数据和 AI Agent 做更好的金融决策。"
+    },
+    "nav": {
+      "about": "关于",
+      "experience": "经历",
+      "projects": "项目",
+      "education": "教育",
+      "contact": "联系",
+      "desk": "进入我的 3D 书桌 →",
+      "classic": "简洁版",
+      "language": "语言",
+      "primary": "主要导航"
+    },
+    "hero": {
+      "eyebrow": "在不确定中做决策",
+      "role": "Decision Analytics · FinTech · AI Agents",
+      "tagline": "用数据和 AI Agent，做更好的金融决策。",
+      "scroll": "向下滚动探索",
+      "skip": "跳过动画 ↓",
+      "enterDesk": "进入我的 3D 书桌 →",
+      "sampleData": "示例数据",
+      "dataUpdated": "数据更新于 {date}",
+      "chapters": [
+        { "id": "coin", "label": "01 · 钱", "caption": "我关心钱在压力下怎样流动。" },
+        { "id": "network", "label": "02 · 人", "caption": "一条谣言，怎样在人群里变成挤兑。" },
+        { "id": "bars", "label": "03 · 数据", "caption": "每周自动更新的美股因子研究。" },
+        { "id": "surface", "label": "04 · 决策", "caption": "在不确定里找最优解。" }
+      ]
+    },
+    "about": {
+      "kicker": "关于",
+      "title": "更好的决策，从更好的问题开始。",
+      "lead": "我是香港科技大学决策分析本科二年级学生，关注金融研究、数据系统和 AI Agent。我喜欢把模糊的问题变成可检验、可解释、真正能使用的工具。",
+      "locationLabel": "常驻",
+      "languagesLabel": "语言",
+      "languages": "粤语 · 普通话 · English",
+      "skillsLabel": "能力",
+      "skills": [
+        { "name": "金融与量化", "items": "因子研究 · IC/IR · 含成本回测 — 见美股因子研究流水线" },
+        { "name": "数据", "items": "Python · SQL · SQLite · Pandas · R — 见 Non-JUPAS 数据库" },
+        { "name": "AI Agent", "items": "自然语言工作流 · Agent 自动化 · 提示设计 — 见短视频自动化" }
+      ]
+    },
+    "experience": {
+      "kicker": "经历",
+      "title": "精选经历",
+      "items": [
+        {
+          "date": "2026 年 8 月",
+          "type": "内部决策工具",
+          "title": "Non-JUPAS 升学数据库",
+          "bullets": [
+            "清洗 [待填] 条 Telegram 录取记录并导入 SQLite，整理大学、学科、CGPA 和 Offer 状态等字段。",
+            "用 FastAPI 搭建带邀请码的中文自然语言查询系统，[待填] 名顾问试用。",
+            "加入样本量、中位数、范围和趋势视图，让升学比较更可解释。"
+          ]
+        },
+        {
+          "date": "2026 年 9 月",
+          "type": "工作流自动化",
+          "title": "每日短视频自动化",
+          "bullets": [
+            "用 Python 和 FFmpeg 搭建可复用流水线，完成竖屏转换、人脸马赛克、混音、裁剪、封面和发布文案。",
+            "把每条视频的制作时间从 [待填] 分钟降到 [待填] 分钟，并加入黑屏、模糊和音轨自检。"
+          ]
+        },
+        {
+          "date": "2025 年 2 月",
+          "type": "虚拟实习 · 远程",
+          "title": "汇丰银行 · 财富管理及个人银行",
+          "bullets": [
+            "完成面向高净值客户服务与投资建议的虚拟实习模拟项目。",
+            "根据模拟客户的投资目标、风险承受能力和投资限制推荐合适方案。"
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "kicker": "项目",
+      "title": "研究过程，开放检验。",
+      "subtitle": "不只展示截图，也写清问题、方法、证据和局限。",
+      "problem": "问题",
+      "approach": "做法",
+      "results": "结果",
+      "link": "查看代码仓库 ↗",
+      "disclaimer": "仅供研究，不构成投资建议。",
+      "items": [
+        {
+          "tag": "量化研究",
+          "title": "美股因子研究流水线",
+          "problem": "怎样让每周因子研究可复现、计入成本，并诚实面对样本外表现？",
+          "approach": "每周自动下载数据，计算基于金融逻辑的因子，统计 IC/IR，滚动选择因子，并进行与 VOO 对比的含成本回测。",
+          "metrics": [
+            { "label": "样本外平均 IC", "value": "[待填]" },
+            { "label": "信息比率 IR", "value": "[待填]" },
+            { "label": "组合 vs VOO", "value": "[待填]" }
+          ],
+          "tech": ["Python", "Pandas", "样本外验证", "回测"],
+          "url": "https://github.com/hyfff1/quant-factor-weekly",
+          "image": ""
+        },
+        {
+          "tag": "数据系统",
+          "title": "校园社团数据库系统",
+          "problem": "重复的社团统计工作占用了本可用于决策的时间。",
+          "approach": "带领 5 人团队设计核心关系表，用 SQL 实现增删改查、关联查询和批量导入导出。",
+          "metrics": [
+            { "label": "每项统计耗时", "value": "2 小时 → 10 分钟" },
+            { "label": "团队人数", "value": "5 人" }
+          ],
+          "tech": ["SQL", "数据库设计", "数据建模"],
+          "url": "",
+          "image": ""
+        }
+      ]
+    },
+    "education": {
+      "kicker": "教育",
+      "title": "学习经历",
+      "items": [
+        { "date": "预计 2029 年毕业", "school": "香港科技大学", "degree": "决策分析工程学士" },
+        { "date": "HKCC · 理大", "school": "香港专上学院", "degree": "统计与数据科学副学士" }
+      ]
+    },
+    "contact": {
+      "kicker": "联系",
+      "title": "一起把决策工具做得更好。",
+      "lead": "无论是金融科技机会、研究合作，还是想深入了解某个项目，都欢迎联系。",
+      "email": "邮件联系 Eric ↗",
+      "github": "GitHub ↗",
+      "linkedin": "LinkedIn ↗",
+      "resumeEn": "English résumé ↓",
+      "resumeCn": "下载中文简历 ↓",
+      "note": "关注决策分析、金融科技、数据和 AI Agent 方向机会。"
+    },
+    "footer": { "rights": "© 2026 LAM Wan Fung (Eric)" },
+    "desk": {
+      "title": "LWF — 3D 书桌",
+      "loading": "正在准备房间",
+      "clickStart": "点击任意位置开始",
+      "hint": "拖动观察 · 点击显示器进入",
+      "back": "返回书桌",
+      "monitor": "项目",
+      "coin": "挤兑模拟器",
+      "notebook": "教育",
+      "mug": "联系我",
+      "lamp": "开关台灯",
+      "sound": "音效关闭",
+      "loadingError": "3D 房间暂时无法加载，你仍可使用简洁版。"
+    },
+    "os": {
+      "boot": "LWF-OS",
+      "start": "开始",
+      "close": "关闭窗口",
+      "minimize": "最小化窗口",
+      "download": "下载简历",
+      "reportUnavailable": "因子周报暂时无法加载。",
+      "runsimTitle": "稳定币挤兑模拟器",
+      "runsimBody": "开发中。网页版将支持调整谣言可信度、现金占比和澄清时间，观察 72 小时内的挤兑过程。",
+      "terminalHint": "输入 help 查看命令。",
+      "unknown": "未知命令，请输入 help。",
+      "apps": {
+        "about": "关于我",
+        "experience": "经历",
+        "projects": "项目",
+        "report": "因子周报",
+        "runsim": "挤兑模拟器",
+        "resume": "简历.pdf",
+        "terminal": "终端",
+        "contact": "联系我",
+        "education": "教育"
+      },
+      "terminal": {
+        "help": "help · about · projects · contact · clear · lang · sudo hire-eric",
+        "about": "香港科技大学决策分析学生，用数据和 AI Agent 做更好的金融决策。",
+        "projects": "美股因子研究 · Non-JUPAS 数据库 · 校园社团数据库",
+        "contact": "ab62211669@gmail.com · github.com/hyfff1",
+        "lang": "语言已切换。",
+        "cleared": "终端已清空。"
+      }
+    }
+  }
+}
