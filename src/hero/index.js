@@ -3,23 +3,24 @@ import { motion } from '../config/motion.js';
 import { getContent } from '../shared/i18n.js';
 import { shouldUseStatic3D, isReducedMotion } from '../shared/motion-utils.js';
 
-function shell() {
+function shell(forceStatic = false) {
   const c = getContent();
-  const lite = shouldUseStatic3D();
+  const lite = forceStatic || shouldUseStatic3D();
   return `<section class="hero-experience ${lite ? 'hero-static' : ''}" style="height:${lite ? 'auto' : `${motion.hero.heightVh}vh`}" aria-label="${c.hero.eyebrow}">
     <div class="hero-sticky">
       ${lite ? '<div class="hero-static-art" aria-hidden="true"></div>' : '<canvas id="hero-canvas" aria-hidden="true"></canvas>'}
       <div class="hero-identity"><p class="eyebrow">${c.hero.eyebrow}</p><p class="hero-name">${c.identity.name}</p><p class="role">${c.hero.role}</p></div>
       <div class="hero-caption">${c.hero.chapters.map((chapter, index) => `<div class="hero-caption-item ${lite || index === 0 ? 'active' : ''}" data-caption="${index}"><span>${chapter.label}</span><p>${chapter.caption}</p>${chapter.id === 'bars' ? '<div class="hero-data-note" data-factor-note hidden></div>' : ''}</div>`).join('')}</div>
       ${lite ? '' : `<button class="hero-network-action" type="button" hidden>${c.hero.playRumor}</button><div id="hero-tooltip" role="status" hidden></div><a class="hero-skip" href="#about">${c.hero.skip}</a><nav class="hero-chapters" aria-label="${c.hero.eyebrow}">${c.hero.chapters.map((chapter, index) => `<button class="hero-chapter ${index === 0 ? 'active' : ''}" type="button" data-chapter="${index}" aria-label="${chapter.label}"></button>`).join('')}</nav><div class="hero-scroll">${c.hero.scroll} ↓</div>`}
-      <div class="hero-final"><h2>${c.hero.tagline}</h2><a class="button" href="/desk/">${c.hero.enterDesk}</a></div>
+      <div class="hero-final ${lite ? 'active' : ''}"><h2>${c.hero.tagline}</h2><a class="button" href="/desk/">${c.hero.enterDesk}</a></div>
     </div>
   </section>`;
 }
 
 export function initHero() {
   const root = document.querySelector('#hero-root');
-  root.innerHTML = shell();
+  const staticMode = shouldUseStatic3D();
+  root.innerHTML = shell(staticMode);
   const hero = root.querySelector('.hero-experience');
   let scene;
   let cancelled = false;
@@ -43,14 +44,16 @@ export function initHero() {
     });
   });
 
-  if (!shouldUseStatic3D()) {
+  if (!staticMode) {
     import('./HeroScene.js').then(({ HeroScene }) => {
       if (cancelled) return;
       scene = new HeroScene(root.querySelector('#hero-canvas'), hero, updateChapter);
     }).catch((error) => {
       console.error('Hero scene failed; switching to static content.', error);
       window.__SCENE_ERROR__ = error.message;
-      root.innerHTML = shell();
+      root.innerHTML = shell(true);
+      window.__HERO_READY__ = true;
+      window.__SCENE_READY__ = true;
     });
   } else {
     window.__SCENE_READY__ = true;
