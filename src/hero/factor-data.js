@@ -10,8 +10,14 @@ function valid(data) {
     && data.nav.every((item) => Number.isFinite(Number(item.portfolio)) && Number.isFinite(Number(item.voo)));
 }
 
+async function fetchConfiguredReport() {
+  const source = await request('/data/factor-source.json');
+  if (typeof source.remote !== 'string' || !source.remote) throw new Error('No live factor report is configured');
+  return request(source.remote);
+}
+
 export async function loadFactorData(
-  remoteFetch = () => request('/quant-factor-weekly/summary.json'),
+  remoteFetch = fetchConfiguredReport,
   sampleFetch = () => request('/data/factor-sample.json'),
 ) {
   try {

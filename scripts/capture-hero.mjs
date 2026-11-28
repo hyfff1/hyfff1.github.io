@@ -15,10 +15,20 @@ try {
   await page.goto('http://127.0.0.1:4173/?capture=1');
   await page.waitForFunction(() => window.__HERO_READY__ === true);
   await page.waitForFunction(() => document.querySelector('[data-factor-note]')?.textContent.length > 0);
+  await page.screenshot({ path: 'artifacts/home-1440.png', animations: 'disabled' });
   for (const [name, progress] of [['network', 0.34], ['bars', 0.56], ['surface', 0.84]]) {
     await page.evaluate((value) => window.__seek(value), progress);
     await page.screenshot({ path: `artifacts/hero-${name}.png`, animations: 'disabled' });
   }
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto('http://127.0.0.1:4173/?capture=1');
+  await page.waitForFunction(() => window.__HERO_READY__ === true);
+  await page.screenshot({ path: 'artifacts/home-768.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('http://127.0.0.1:4173/');
+  await page.locator('.hero-static').waitFor({ state: 'visible' });
+  await page.screenshot({ path: 'artifacts/home-375.png', animations: 'disabled' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('http://127.0.0.1:4173/desk/');
   await page.waitForFunction(() => window.__DESK_READY__ === true);
   await page.getByRole('button', { name: 'Click anywhere to begin' }).click();

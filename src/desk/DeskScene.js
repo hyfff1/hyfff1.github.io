@@ -166,6 +166,9 @@ export class DeskScene {
   tick() {
     this.frame = requestAnimationFrame(this.tick);
     const delta = Math.min(this.clock.getDelta(), 0.05);
+    this.model.root.position.y = this.state === 'IDLE'
+      ? Math.sin(this.clock.elapsedTime) * motion.desk.idle.float
+      : 0;
     this.controls.update();
     const positions = this.steam.geometry.attributes.position;
     for (let i = 0; i < positions.count; i += 1) {

@@ -25,6 +25,7 @@ test('coin, notebook, mug, lamp, sound and classic controls remain usable', asyn
   await page.getByRole('button', { name: 'Click anywhere to begin' }).click();
   await page.locator('[data-desk-action="coin"]').click();
   await page.waitForFunction(() => window.__DESK_COIN_FLIPPED__ === true);
+  await expect(page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="runsim"]')).toBeVisible();
   await page.locator('[data-desk-action="notebook"]').click();
   await page.waitForFunction(() => window.__DESK_LAST_MESSAGE__?.app === 'education');
   await expect(page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="education"]')).toBeVisible();
@@ -37,6 +38,22 @@ test('coin, notebook, mug, lamp, sound and classic controls remain usable', asyn
   await expect(page.locator('.desk-scene')).toHaveAttribute('data-lamp', 'off');
   await expect(page.getByRole('button', { name: 'Sound off' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Classic view' })).toHaveAttribute('href', '/#about');
+});
+
+test('a failed 3D load exposes a direct Classic view link', async ({ page }) => {
+  await page.route('**/src/desk/DeskScene.js*', (route) => route.abort());
+  await page.goto('/desk/');
+  await expect(page.locator('.desk-loading')).toHaveClass(/desk-error/);
+  await expect(page.locator('.desk-loading a')).toBeVisible();
+  await expect(page.locator('.desk-loading a')).toHaveAttribute('href', '/#about');
+});
+
+test('idle desk gently floats without leaving the idle state', async ({ page }) => {
+  await page.goto('/desk/');
+  await page.waitForFunction(() => window.__DESK_READY__ === true);
+  await page.evaluate(() => { window.__IDLE_START_Y__ = window.__DESK_SCENE__.model.root.position.y; });
+  await page.waitForFunction(() => Math.abs(window.__DESK_SCENE__.model.root.position.y - window.__IDLE_START_Y__) > 0.001);
+  await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'IDLE');
 });
 
 for (const mode of ['mobile', 'reduced-motion', 'no-webgl']) {

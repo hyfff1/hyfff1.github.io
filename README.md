@@ -41,7 +41,7 @@ npm run build            # 三頁面生產構建到 dist/
 
 ## 數據與退路
 
-`src/hero/factor-data.js` 優先請求 `/quant-factor-weekly/summary.json`，失敗時載入 `public/data/factor-sample.json` 並明確標示「Sample data／示例數據」。示例不是實盤或真實研究成果。
+真實因子來源在 `public/data/factor-source.json` 的 `remote` 欄位配置，例如 `{ "remote": "https://example.com/summary.json" }`。`remote` 為 `null` 時直接使用 `public/data/factor-sample.json`，不發出猜測的週報請求；配置後則真實來源優先，失敗時回退示例。示例始終明確標示「Sample data／示例數據」，不是實盤或真實研究成果。
 
 LWF-OS 的週報與穩定幣模擬器在對應產品未接入時顯示可用退路，不嵌入會產生 404 的地址。
 
@@ -65,4 +65,6 @@ LWF-OS 的週報與穩定幣模擬器在對應產品未接入時顯示可用退�
 
 ## 驗收與限制
 
-詳見 `docs/acceptance.md`。本地測試不等於线上部署；本文不宣稱已推送 GitHub、已运行线上 Actions、已測得真實設備幀率或 Lighthouse 分數。
+2026-11-29 本地完整驗證：22 個 Node 單元測試、25 個 Chromium 瀏覽器測試全通過，三頁生產建置成功。最大 JavaScript chunk 為 597.99 kB（gzip 161.62 kB），有 >500 kB 警告但不構成建置失敗。
+
+逐項狀態與差異詳見 `docs/acceptance.md`；截圖在 `artifacts/`。本地測試不等於线上部署；本文不宣稱已推送 GitHub、已运行线上 Actions、已測得真實設備幀率或 Lighthouse 分數。

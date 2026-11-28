@@ -27,7 +27,7 @@
 
 ## 内容与数据流
 
-首次访问默认英文，语言选择写入 localStorage；三个页面均从同一份 JSON 渲染。因子柱阵优先请求 `/quant-factor-weekly/summary.json`，失败时读取本地示例并明确标注“示例数据 / Sample data”，不伪造真实研究结果。书桌与桌面系统仅接受同源 `postMessage`，不调用大模型 API，不存放密钥。
+首次访问默认英文，语言选择写入 localStorage；三个页面均从同一份 JSON 渲染。因子柱阵从 `public/data/factor-source.json` 读取可选的真实来源；未配置时直接使用本地示例，配置后来源失败也会回退示例，并明确标注“示例数据 / Sample data”，不伪造真实研究结果。书桌与桌面系统仅接受同源 `postMessage`，不调用大模型 API，不存放密钥。
 
 ## 交互与性能
 

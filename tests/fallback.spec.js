@@ -49,3 +49,13 @@ test('a renderer initialization failure switches to complete static content', as
   await expect(page.locator('.hero-caption-item')).toHaveCount(4);
   await expect(page.locator('.hero-final')).toHaveClass(/active/);
 });
+
+test('an unconfigured live report does not emit a speculative request', async ({ page }) => {
+  const requests = [];
+  page.on('request', (request) => requests.push(request.url()));
+  await page.goto('/?capture=1');
+  await expect(page.locator('[data-factor-note]')).toHaveText('Sample data');
+  expect(requests.some((url) => url.includes('/quant-factor-weekly/summary.json'))).toBe(false);
+  expect(requests.some((url) => url.endsWith('/data/factor-source.json'))).toBe(true);
+  expect(requests.some((url) => url.endsWith('/data/factor-sample.json'))).toBe(true);
+});

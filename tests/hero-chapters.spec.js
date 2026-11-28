@@ -3,6 +3,11 @@ import { test, expect } from '@playwright/test';
 test('all hero chapters, network playback, sample label, and finale are reachable', async ({ page }) => {
   await page.goto('/?capture=1');
   await page.waitForFunction(() => window.__HERO_READY__ === true);
+  await expect(page.locator('.hero-scroll')).toBeVisible();
+  await page.evaluate(() => window.__seek(0.32));
+  await expect(page.locator('.hero-scroll')).toBeHidden();
+  await page.evaluate(() => window.__seek(0));
+  await expect(page.locator('.hero-scroll')).toBeVisible();
   await page.evaluate(() => window.__seek(0.32));
   await expect(page.locator('[data-caption="1"]')).toHaveClass(/active/);
   await page.getByRole('button', { name: 'Play rumor spread' }).click();

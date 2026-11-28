@@ -5,6 +5,7 @@ import { shouldUseStatic3D } from '../shared/motion-utils.js';
 import { motion } from '../config/motion.js';
 import { nextCameraState } from './camera-state.js';
 import { sendAppMessage, isSameOriginMessage } from './interactions.js';
+import { withTimeout } from '../shared/async.js';
 
 const c = getContent();
 document.title = c.desk.title;
@@ -14,7 +15,7 @@ document.querySelector('#desk-root').innerHTML = `
     <canvas class="desk-webgl" aria-label="${c.desk.title}"></canvas>
     <div class="desk-noise" aria-hidden="true"></div>
     <header class="desk-header"><a class="desk-brand" href="/">LWF / ERIC</a><p data-i18n="desk.hint">${c.desk.hint}</p></header>
-    <div class="desk-loading" role="status"><span class="desk-loader"></span><p data-i18n="desk.loading">${c.desk.loading}</p></div>
+    <div class="desk-loading" role="status"><span class="desk-loader"></span><p data-i18n="desk.loading">${c.desk.loading}</p><a href="/#about" hidden data-i18n="nav.classic">${c.nav.classic}</a></div>
     <button class="desk-start" type="button" hidden><span data-i18n="desk.clickStart">${c.desk.clickStart}</span><small>LWF · DECISION ANALYTICS</small></button>
     <div class="desk-hover" role="status" hidden></div>
     <button class="desk-back" type="button" hidden data-i18n="desk.back">${c.desk.back}</button>
@@ -39,7 +40,11 @@ if (shouldUseStatic3D()) {
   location.replace('/#about');
 } else {
   const startedAt = performance.now();
-  import('./DeskScene.js').then(async ({ DeskScene }) => {
+  withTimeout(
+    import('./DeskScene.js'),
+    motion.desk.loading.timeoutMs,
+    'Desk load timed out',
+  ).then(async ({ DeskScene }) => {
     const root = document.querySelector('.desk-scene');
     const loading = root.querySelector('.desk-loading');
     const start = root.querySelector('.desk-start');
@@ -70,9 +75,10 @@ if (shouldUseStatic3D()) {
       if (name === 'monitor') { dispatch({ type: 'MONITOR' }); return; }
       const lampOn = scene.action(name);
       if (name === 'lamp') root.dataset.lamp = lampOn ? 'on' : 'off';
-      if (name === 'notebook' || name === 'mug') {
+      if (name === 'coin' || name === 'notebook' || name === 'mug') {
         dispatch({ type: 'MONITOR' });
-        sendAppMessage(scene.iframe, name === 'notebook' ? 'education' : 'contact');
+        const app = { coin: 'runsim', notebook: 'education', mug: 'contact' }[name];
+        sendAppMessage(scene.iframe, app);
       }
     };
     scene = new DeskScene(root.querySelector('canvas'), root.querySelector('.desk-css-layer'), {
@@ -117,7 +123,9 @@ if (shouldUseStatic3D()) {
     console.error('Desk scene failed.', error);
     const loading = document.querySelector('.desk-loading');
     loading.classList.add('desk-error');
+    loading.querySelector('.desk-loader').hidden = true;
     loading.querySelector('p').textContent = getContent().desk.loadingError;
+    loading.querySelector('a').hidden = false;
     document.querySelector('.desk-start').hidden = true;
   });
 }

@@ -312,6 +312,8 @@ export class HeroScene {
 
   setProgress(progress) {
     this.progress = clamp01(progress);
+    const scrollHint = this.hero.querySelector('.hero-scroll');
+    if (scrollHint) scrollHint.hidden = this.progress > 0.01;
     const pair = PAIRS.find((item) => this.progress >= item.start && this.progress < item.end) || PAIRS.at(-1);
     if (pair.key !== this.pairKey) {
       this.pairKey = pair.key;
