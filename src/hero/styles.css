@@ -29,6 +29,10 @@
 .hero-final.active { opacity: 1; transform: translate(-50%,-50%); pointer-events: auto; }
 .hero-final h2 { margin: 0 auto 20px; color: #f3f0e9; }
 .hero-final .button { border-color: #d9b46a; color: #f3f0e9; }
+.hero-network-action { position: absolute; left: 48px; top: calc(50% + 140px); z-index: 4; min-height: 44px; padding: 8px 14px; border: 1px solid #d9b46a; border-radius: 6px; background: #111311; color: #f3f0e9; font-family: var(--mono); font-size: 11px; cursor: pointer; }
+.hero-network-action:hover, .hero-network-action:focus-visible { background: #d9b46a; color: #111311; }
+.hero-network-action[hidden], #hero-tooltip[hidden] { display: none; }
+#hero-tooltip { position: fixed; z-index: 5; pointer-events: none; padding: 8px 12px; border: 1px solid #4b5048; border-radius: 5px; background: #20241f; color: #f3f0e9; font-family: var(--mono); font-size: 11px; }
 @media (max-width: 767px) {
   .hero-skip { display: none; }
   .hero-static .hero-caption { grid-template-columns: 1fr; }

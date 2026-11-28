@@ -8,49 +8,54 @@ export class Particles {
     this.morph = 0;
     const random = seededRandom(51);
     const delays = new Float32Array(this.count);
+    const groups = new Float32Array(this.count);
+    const infected = new Float32Array(this.count);
     for (let i = 0; i < this.count; i += 1) delays[i] = random();
     this.geometry = new THREE.BufferGeometry();
     this.geometry.setAttribute('position', new THREE.BufferAttribute(initialPositions.slice(), 3));
     this.geometry.setAttribute('aTarget', new THREE.BufferAttribute(initialPositions.slice(), 3));
     this.geometry.setAttribute('aDelay', new THREE.BufferAttribute(delays, 1));
+    this.geometry.setAttribute('aGroup', new THREE.BufferAttribute(groups, 1));
+    this.geometry.setAttribute('aInfected', new THREE.BufferAttribute(infected, 1));
     this.material = new THREE.ShaderMaterial({
-      transparent: true,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       uniforms: {
-        uMorph: { value: 0 },
-        uOpacity: { value: 0 },
-        uSize: { value: motion.hero.particles.sizePx },
-        uStagger: { value: motion.hero.morph.stagger },
-        uColor: { value: new THREE.Color(color) },
+        uMorph: { value: 0 }, uOpacity: { value: 0 }, uSize: { value: motion.hero.particles.sizePx },
+        uStagger: { value: motion.hero.morph.stagger }, uColor: { value: new THREE.Color(color) },
+        uInfectedColor: { value: new THREE.Color(motion.hero.network.infected) },
+        uHoverGroup: { value: -1 }, uHoverLift: { value: 0 }, uRipple: { value: 0 }, uTime: { value: 0 },
       },
       vertexShader: `
         attribute vec3 aTarget;
         attribute float aDelay;
-        uniform float uMorph;
-        uniform float uSize;
-        uniform float uStagger;
-        varying float vAlpha;
+        attribute float aGroup;
+        attribute float aInfected;
+        uniform float uMorph, uSize, uStagger, uHoverGroup, uHoverLift, uRipple, uTime;
+        varying float vAlpha, vInfected;
         void main() {
           float delay = aDelay * uStagger;
           float local = clamp((uMorph - delay) / max(0.001, 1.0 - uStagger), 0.0, 1.0);
           local = local * local * (3.0 - 2.0 * local);
           vec3 transformed = mix(position, aTarget, local);
+          if (abs(aGroup - uHoverGroup) < 0.5) transformed.y += uHoverLift;
+          transformed.y += sin(transformed.x * 4.0 + uTime * 2.0) * cos(transformed.z * 3.0 + uTime) * uRipple;
           vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0);
           gl_Position = projectionMatrix * mvPosition;
-          gl_PointSize = uSize * (180.0 / max(1.0, -mvPosition.z));
+          gl_PointSize = uSize * (10.0 / max(1.0, -mvPosition.z));
           vAlpha = 0.45 + aDelay * 0.55;
+          vInfected = aInfected;
         }
       `,
       fragmentShader: `
-        uniform vec3 uColor;
+        uniform vec3 uColor, uInfectedColor;
         uniform float uOpacity;
-        varying float vAlpha;
+        varying float vAlpha, vInfected;
         void main() {
           float distanceToCenter = distance(gl_PointCoord, vec2(0.5));
           if (distanceToCenter > 0.5) discard;
           float soft = smoothstep(0.5, 0.08, distanceToCenter);
-          gl_FragColor = vec4(uColor, soft * vAlpha * uOpacity);
+          vec3 color = mix(uColor, uInfectedColor, vInfected);
+          gl_FragColor = vec4(color, soft * vAlpha * uOpacity);
         }
       `,
     });
@@ -58,31 +63,38 @@ export class Particles {
     this.points.frustumCulled = false;
   }
 
+  setPair(from, to) {
+    this.geometry.attributes.position.array.set(from);
+    this.geometry.attributes.aTarget.array.set(to);
+    this.geometry.attributes.position.needsUpdate = true;
+    this.geometry.attributes.aTarget.needsUpdate = true;
+    this.setMorph(0);
+  }
+
   setTargets(positions) {
-    const current = this.geometry.attributes.position;
     const target = this.geometry.attributes.aTarget;
-    const delays = this.geometry.attributes.aDelay;
-    const stagger = this.material.uniforms.uStagger.value;
-    for (let i = 0; i < this.count; i += 1) {
-      const local = Math.max(0, Math.min(1, (this.morph - delays.array[i] * stagger) / Math.max(0.001, 1 - stagger)));
-      for (let axis = 0; axis < 3; axis += 1) {
-        const index = i * 3 + axis;
-        current.array[index] += (target.array[index] - current.array[index]) * local;
-        target.array[index] = positions[index];
-      }
-    }
-    current.needsUpdate = true;
-    target.needsUpdate = true;
-    this.morph = 0;
-    this.material.uniforms.uMorph.value = 0;
+    target.array.set(positions); target.needsUpdate = true;
+    this.setMorph(0);
   }
 
-  setMorph(value) {
-    this.morph = Math.max(0, Math.min(1, value));
-    this.material.uniforms.uMorph.value = this.morph;
+  setGroups(groups) {
+    this.geometry.attributes.aGroup.array.set(groups);
+    this.geometry.attributes.aGroup.needsUpdate = true;
   }
 
+  setInfectedNodes(nodes) {
+    const infected = this.geometry.attributes.aGroup.array.map((_, index) => nodes[index % nodes.length] ? 1 : 0);
+    this.geometry.attributes.aInfected.array.set(infected);
+    this.geometry.attributes.aInfected.needsUpdate = true;
+  }
+
+  setMorph(value) { this.morph = Math.max(0, Math.min(1, value)); this.material.uniforms.uMorph.value = this.morph; }
   setOpacity(value) { this.material.uniforms.uOpacity.value = Math.max(0, Math.min(1, value)); }
   setColor(value) { this.material.uniforms.uColor.value.set(value); }
+  setHoverGroup(index, lift = motion.hero.bars.hoverLift) {
+    this.material.uniforms.uHoverGroup.value = index;
+    this.material.uniforms.uHoverLift.value = index >= 0 ? lift : 0;
+  }
+  setRipple(value, time = 0) { this.material.uniforms.uRipple.value = value; this.material.uniforms.uTime.value = time; }
   dispose() { this.geometry.dispose(); this.material.dispose(); }
 }

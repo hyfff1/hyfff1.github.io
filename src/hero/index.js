@@ -11,7 +11,7 @@ function shell() {
       ${lite ? '<div class="hero-static-art" aria-hidden="true"></div>' : '<canvas id="hero-canvas" aria-hidden="true"></canvas>'}
       <div class="hero-identity"><p class="eyebrow">${c.hero.eyebrow}</p><p class="hero-name">${c.identity.name}</p><p class="role">${c.hero.role}</p></div>
       <div class="hero-caption">${c.hero.chapters.map((chapter, index) => `<div class="hero-caption-item ${lite || index === 0 ? 'active' : ''}" data-caption="${index}"><span>${chapter.label}</span><p>${chapter.caption}</p>${chapter.id === 'bars' ? '<div class="hero-data-note" data-factor-note hidden></div>' : ''}</div>`).join('')}</div>
-      ${lite ? '' : `<a class="hero-skip" href="#about">${c.hero.skip}</a><nav class="hero-chapters" aria-label="${c.hero.eyebrow}">${c.hero.chapters.map((chapter, index) => `<button class="hero-chapter ${index === 0 ? 'active' : ''}" type="button" data-chapter="${index}" aria-label="${chapter.label}"></button>`).join('')}</nav><div class="hero-scroll">${c.hero.scroll} ↓</div>`}
+      ${lite ? '' : `<button class="hero-network-action" type="button" hidden>${c.hero.playRumor}</button><div id="hero-tooltip" role="status" hidden></div><a class="hero-skip" href="#about">${c.hero.skip}</a><nav class="hero-chapters" aria-label="${c.hero.eyebrow}">${c.hero.chapters.map((chapter, index) => `<button class="hero-chapter ${index === 0 ? 'active' : ''}" type="button" data-chapter="${index}" aria-label="${chapter.label}"></button>`).join('')}</nav><div class="hero-scroll">${c.hero.scroll} ↓</div>`}
       <div class="hero-final"><h2>${c.hero.tagline}</h2><a class="button" href="/desk/">${c.hero.enterDesk}</a></div>
     </div>
   </section>`;
@@ -30,6 +30,8 @@ export function initHero() {
     root.querySelectorAll('[data-caption]').forEach((caption) => caption.classList.toggle('active', Number(caption.dataset.caption) === Math.min(index, 3)));
     root.querySelectorAll('[data-chapter]').forEach((button) => button.classList.toggle('active', Number(button.dataset.chapter) === Math.min(index, 3)));
     root.querySelector('.hero-final')?.classList.toggle('active', index >= 4);
+    const networkAction = root.querySelector('.hero-network-action');
+    if (networkAction) networkAction.hidden = index !== 1;
   };
 
   root.querySelectorAll('[data-chapter]').forEach((button) => {

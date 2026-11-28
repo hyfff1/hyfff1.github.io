@@ -33,6 +33,7 @@
       "skip": "Skip animation ↓",
       "enterDesk": "Enter my 3D desk →",
       "sampleData": "Sample data",
+      "playRumor": "Play rumor spread",
       "dataUpdated": "Data updated {date}",
       "chapters": [
         { "id": "coin", "label": "01 · Money", "caption": "How money moves under stress." },
@@ -228,6 +229,7 @@
       "skip": "跳过动画 ↓",
       "enterDesk": "进入我的 3D 书桌 →",
       "sampleData": "示例数据",
+      "playRumor": "播放谣言扩散",
       "dataUpdated": "数据更新于 {date}",
       "chapters": [
         { "id": "coin", "label": "01 · 钱", "caption": "我关心钱在压力下怎样流动。" },
