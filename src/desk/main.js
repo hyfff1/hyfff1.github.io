@@ -103,6 +103,7 @@ if (shouldUseStatic3D()) {
     document.addEventListener('pointerdown', resetIdle, { passive: true });
     addEventListener('message', (event) => {
       if (!isSameOriginMessage(event) || event.source !== scene.iframe.contentWindow) return;
+      if (event.data?.type === 'pointer') resetIdle();
       if (event.data?.type === 'escape') dispatch({ type: 'ESCAPE' });
     });
     root.querySelector('.desk-sound').addEventListener('click', (event) => {

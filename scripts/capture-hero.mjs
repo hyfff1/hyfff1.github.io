@@ -27,11 +27,10 @@ try {
   await page.screenshot({ path: 'artifacts/desk-1440.png', animations: 'disabled' });
   await page.locator('[data-desk-action="monitor"]').click();
   await page.waitForTimeout(1700);
-  console.log(await page.locator('.desk-monitor-frame').evaluate((element) => ({ rect: element.getBoundingClientRect().toJSON(), display: getComputedStyle(element).display, visibility: getComputedStyle(element).visibility, opacity: getComputedStyle(element).opacity })));
   await page.screenshot({ path: 'artifacts/desk-monitor.png', animations: 'disabled' });
-  console.log(await page.evaluate(() => ({ clearAlpha: window.__DESK_SCENE__.renderer.getClearAlpha(), cssDisplay: getComputedStyle(document.querySelector('.desk-css-renderer')).display, iframeOpacity: getComputedStyle(document.querySelector('.desk-monitor-frame')).opacity })));
-  await page.locator('.desk-webgl').evaluate((element) => { element.style.display = 'none'; });
-  await page.screenshot({ path: 'artifacts/desk-no-webgl.png', animations: 'disabled' });
+  await page.goto('http://127.0.0.1:4173/os/');
+  await page.waitForFunction(() => window.__OS_READY__ === true && document.querySelector('.os-boot')?.hidden);
+  await page.screenshot({ path: 'artifacts/os-1440.png', animations: 'disabled' });
 } finally {
   await browser?.close();
   server.kill('SIGTERM');

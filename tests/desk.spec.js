@@ -26,6 +26,10 @@ test('coin, notebook, mug, lamp, sound and classic controls remain usable', asyn
   await page.waitForFunction(() => window.__DESK_COIN_FLIPPED__ === true);
   await page.locator('[data-desk-action="notebook"]').click();
   await page.waitForFunction(() => window.__DESK_LAST_MESSAGE__?.app === 'education');
+  await expect(page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="education"]')).toBeVisible();
+  await page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="education"] [data-window-close]').focus();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'DESK');
   await page.locator('[data-desk-action="mug"]').click();
   await page.waitForFunction(() => window.__DESK_LAST_MESSAGE__?.app === 'contact');
   await page.locator('[data-desk-action="lamp"]').click();
