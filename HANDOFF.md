@@ -65,4 +65,6 @@
 - 新增 Project／Experience 只改 `src/content/content.json`（中英同位置），見 `docs/content-authoring.md`。
 - `window.__seek(p)` 直達首頁進度；`tests/hero-chapters.spec.js` 的 `worldX=1.05` 斷言依賴 Playwright 預設 viewport。
 - 更新 `docs/acceptance.md` 用實際數字，分「已驗證／部分／未驗證」。
+- **簡歷 PDF（2026-11-29 起）**：`public/resume/LAM_Wan_Fung_Resume_EN.pdf`／`_CN.pdf` 是使用者的真實 CV（`personal information\LamWanFung_CV.docx` 修正學位名後用 Word 轉 PDF；CV 是英文，CN 檔名暫為同一 PDF）。**勿跑 `scripts/generate_resumes.py`**，它會用 content.json 精簡版覆蓋真實 CV。
+- **學位名以使用者口徑為準：Decision Analytics**（CV 原稿寫 Industrial Engineering and Decision Analytics 是筆誤，2026-11-29 使用者確認）。
 - 預覽：由客戶端管理，回覆放 `D:\用户文件\桌面\hyfff1.github.io` ＋ `[個人網站](http://localhost:7100/)`；不要留下自己啟動的 dev server。
