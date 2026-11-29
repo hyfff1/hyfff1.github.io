@@ -7,7 +7,12 @@ const escapeHtml = (value = '') => String(value).replace(/[&<>'"]/g, (char) => (
 const icons = {
   github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.56 9.56 0 0 1 12 6.82c.85 0 1.71.11 2.51.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>',
   mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.49 2.49 0 1 1 0 4.98 2.49 2.49 0 0 1 0-4.98ZM3 9.75h3.96V21H3V9.75Zm6.75 0h3.79v1.54h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V21h-3.96v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21H9.75V9.75Z"/></svg>',
 };
+
+const linkedinLink = (c, className = '') => c.identity.linkedin
+  ? `<a ${className ? `class="${className}" ` : ''}href="${escapeHtml(c.identity.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${className ? escapeHtml(c.contact.linkedin) : icons.linkedin}</a>`
+  : '';
 
 const sectionHead = (section) => `<p class="kicker">${escapeHtml(section.kicker)}</p><h2>${escapeHtml(section.title)}</h2>`;
 
@@ -29,6 +34,7 @@ function renderSide(c) {
         <div class="socials">
           <a href="${escapeHtml(c.identity.github)}" target="_blank" rel="noopener" aria-label="GitHub">${icons.github}</a>
           <a href="mailto:${escapeHtml(c.identity.email)}" aria-label="${escapeHtml(c.contact.email)}">${icons.mail}</a>
+          ${linkedinLink(c)}
         </div>
         <div class="lang-switch" role="group" aria-label="${escapeHtml(c.nav.language)}">
           <button type="button" data-lang="zh" aria-pressed="false">中</button>
@@ -83,7 +89,7 @@ function renderEducation(c) {
 
 function renderContact(c) {
   return `<section id="contact" class="section contact-section">${sectionHead(c.contact)}<p class="lead">${escapeHtml(c.contact.lead)}</p>
-    <div class="contact-links"><a class="button primary" href="mailto:${escapeHtml(c.identity.email)}">${escapeHtml(c.contact.email)}</a><a class="button" href="${escapeHtml(c.identity.github)}" target="_blank" rel="noopener">${escapeHtml(c.contact.github)}</a></div>
+    <div class="contact-links"><a class="button primary" href="mailto:${escapeHtml(c.identity.email)}">${escapeHtml(c.contact.email)}</a><a class="button" href="${escapeHtml(c.identity.github)}" target="_blank" rel="noopener">${escapeHtml(c.contact.github)}</a>${linkedinLink(c, 'button')}</div>
     <div class="resume-links"><a class="text-link" href="/resume/LAM_Wan_Fung_Resume_EN.pdf" download>${escapeHtml(c.contact.resumeEn)}</a><a class="text-link" href="/resume/LAM_Wan_Fung_Resume_CN.pdf" download>${escapeHtml(c.contact.resumeCn)}</a></div>
     <p class="contact-note">${escapeHtml(c.contact.note)}</p><footer>${escapeHtml(c.footer.rights)}</footer>
   </section>`;

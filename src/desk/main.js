@@ -19,16 +19,8 @@ document.querySelector('#desk-root').innerHTML = `
     <button class="desk-start" type="button" hidden><span data-i18n="desk.clickStart">${c.desk.clickStart}</span><small>LWF · DECISION ANALYTICS</small></button>
     <div class="desk-hover" role="status" hidden></div>
     <button class="desk-back" type="button" hidden data-i18n="desk.back">${c.desk.back}</button>
-    <nav class="desk-tools" aria-label="Desk objects" hidden>
-      <button type="button" data-desk-action="monitor" data-i18n="desk.monitor">${c.desk.monitor}</button>
-      <button type="button" data-desk-action="coin" data-i18n="desk.coin">${c.desk.coin}</button>
-      <button type="button" data-desk-action="notebook" data-i18n="desk.notebook">${c.desk.notebook}</button>
-      <button type="button" data-desk-action="mug" data-i18n="desk.mug">${c.desk.mug}</button>
-      <button type="button" data-desk-action="lamp" data-i18n="desk.lamp">${c.desk.lamp}</button>
-    </nav>
     <footer class="desk-footer">
       <a href="/#about" data-i18n="nav.classic">${c.nav.classic}</a>
-      <button class="desk-sound" type="button" aria-pressed="false" data-i18n="desk.sound">${c.desk.sound}</button>
       <div class="desk-language" role="group" aria-label="${c.nav.language}"><button type="button" data-lang="zh">中</button><button type="button" data-lang="en">EN</button></div>
     </footer>
   </main>`;
@@ -48,7 +40,6 @@ if (shouldUseStatic3D()) {
     const root = document.querySelector('.desk-scene');
     const loading = root.querySelector('.desk-loading');
     const start = root.querySelector('.desk-start');
-    const tools = root.querySelector('.desk-tools');
     const back = root.querySelector('.desk-back');
     const hover = root.querySelector('.desk-hover');
     let state = 'LOADING';
@@ -63,8 +54,8 @@ if (shouldUseStatic3D()) {
       state = next;
       root.dataset.state = state;
       start.hidden = state !== 'IDLE';
-      tools.hidden = state === 'LOADING' || state === 'IDLE';
       back.hidden = state !== 'MONITOR';
+      hover.hidden = true;
       root.querySelector('.desk-header').hidden = state === 'MONITOR';
       scene?.setState(state);
       resetIdle();
@@ -83,10 +74,16 @@ if (shouldUseStatic3D()) {
     };
     scene = new DeskScene(root.querySelector('canvas'), root.querySelector('.desk-css-layer'), {
       onAction: action,
-      onHover: (name) => {
+      onHover: (name, x, y) => {
         const key = name.replace('hit_', '');
-        hover.hidden = !labels()[key];
-        hover.textContent = labels()[key] || '';
+        const label = labels()[key] || '';
+        hover.textContent = label;
+        hover.hidden = !label;
+        if (label) {
+          const px = Math.min(x + 18, innerWidth - hover.offsetWidth - 16);
+          const py = Math.max(12, Math.min(y - 44, innerHeight - hover.offsetHeight - 16));
+          hover.style.transform = `translate(${Math.max(12, px)}px, ${py}px)`;
+        }
       },
     });
     await scene.loadAvailableModel();
@@ -98,12 +95,11 @@ if (shouldUseStatic3D()) {
 
     start.addEventListener('click', () => dispatch({ type: 'START' }));
     back.addEventListener('click', () => dispatch({ type: 'ESCAPE' }));
-    root.querySelectorAll('[data-desk-action]').forEach((button) => button.addEventListener('click', () => action(button.dataset.deskAction)));
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         dispatch({ type: 'ESCAPE' });
         scene.iframe?.blur();
-        root.querySelector('[data-desk-action="monitor"]')?.focus();
+        root.querySelector('.desk-brand')?.focus();
       }
       resetIdle();
     });
@@ -112,11 +108,6 @@ if (shouldUseStatic3D()) {
       if (!isSameOriginMessage(event) || event.source !== scene.iframe.contentWindow) return;
       if (event.data?.type === 'pointer') resetIdle();
       if (event.data?.type === 'escape') dispatch({ type: 'ESCAPE' });
-    });
-    root.querySelector('.desk-sound').addEventListener('click', (event) => {
-      const enabled = event.currentTarget.getAttribute('aria-pressed') !== 'true';
-      event.currentTarget.setAttribute('aria-pressed', String(enabled));
-      event.currentTarget.textContent = enabled ? 'Sound on' : getContent().desk.sound;
     });
     window.__DESK_SCENE__ = scene;
   }).catch((error) => {

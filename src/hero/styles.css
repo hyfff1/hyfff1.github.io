@@ -1,6 +1,7 @@
-.hero-experience { position: relative; height: 500vh; background: #111311; color: #f3f0e9; }
+.hero-experience { position: relative; height: 500vh; background: radial-gradient(circle at 66% 45%, rgba(217,180,106,.08), transparent 42%), #101310; color: #f3efe4; }
 .hero-sticky { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; }
-#hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-experience:not(.hero-static) .hero-sticky::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(16,19,16,.98) 0%, transparent 38%, transparent 82%, rgba(16,19,16,.75) 100%), linear-gradient(0deg, #101310 0%, transparent 20%, transparent 84%, rgba(16,19,16,.82) 100%); }
+#hero-canvas { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
 .hero-identity { position: absolute; bottom: 48px; left: 48px; z-index: 2; pointer-events: none; }
 .hero-identity .eyebrow { color: #d9b46a; }
 .hero-name { margin: 0; color: #f3f0e9; font-family: var(--serif); font-size: clamp(36px,4vw,60px); line-height: 1; letter-spacing: -.04em; }

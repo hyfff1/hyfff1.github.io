@@ -12,7 +12,14 @@ export const motion = {
     heightVh: 500, // H1
     chapters: { coin: [0, 0.2], network: [0.2, 0.45], bars: [0.45, 0.7], surface: [0.7, 0.9], exit: [0.9, 1] }, // H1
     particles: { desktop: 4000, low: 1500, sizePx: 2, lowFps: 45, lowCores: 4 }, // H2
-    coin: { tiltDamping: 0.06, tiltMax: [0.2, 0.3], idleSpin: 0.1, roughness: 0.3, color: '#d9b46a', breakStart: 0.12 }, // H3
+    coin: {
+      tiltDamping: 0.075, tiltMax: [0.2, 0.26], idleSpin: 0.055, roughness: 0.24,
+      metalness: 0.96, color: '#d9b46a', paper: '#f3efe4', bg: '#101310', accent: '#e5484d',
+      radius: 1.48, thickness: 0.14, rimRadius: 1.47, rimTube: 0.022, worldX: 1.05,
+      float: 0.025, breakStart: 0.12,
+      cameraZ: [7.6, 8.4, 9.2, 8.2, 8.8],
+    }, // H3/H4 Mint 金屬鑄造
+    parallax: { max: 0.15, damping: 0.05 }, // H4
     parallax: { max: 0.15, damping: 0.05 }, // H4
     scrubSec: 1, // H5
     morph: { stagger: 0.3, ease: 'power2.inOut' }, // H6

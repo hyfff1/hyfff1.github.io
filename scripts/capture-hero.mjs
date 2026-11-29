@@ -35,7 +35,15 @@ try {
   await page.waitForFunction(() => document.querySelector('.desk-scene')?.dataset.state === 'DESK');
   await page.waitForTimeout(1400);
   await page.screenshot({ path: 'artifacts/desk-1440.png', animations: 'disabled' });
-  await page.locator('[data-desk-action="monitor"]').click();
+  const monitorPoint = await page.evaluate(() => {
+    const s = window.__DESK_SCENE__;
+    const object = s.model.root.getObjectByName('monitor');
+    const v = object.getWorldPosition(new (object.position.constructor)());
+    v.project(s.camera);
+    return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight };
+  });
+  await page.mouse.click(monitorPoint.x, monitorPoint.y);
+  await page.waitForFunction(() => document.querySelector('.desk-scene')?.dataset.state === 'MONITOR');
   await page.waitForTimeout(1700);
   await page.screenshot({ path: 'artifacts/desk-monitor.png', animations: 'disabled' });
   await page.goto('http://127.0.0.1:4173/os/');

@@ -57,8 +57,8 @@ test('resume, report and runsim have usable content without failed embeds', asyn
   await expect(page.locator('embed[type="application/pdf"]')).toHaveAttribute('src', /Resume_EN\.pdf$/);
   await page.getByRole('link', { name: 'Download résumé' }).click();
   await page.getByRole('button', { name: 'Factor weekly', exact: true }).dblclick();
-  await expect(page.locator('.os-window[data-app="report"]')).toContainText('temporarily unavailable');
-  await expect(page.locator('.os-window[data-app="report"] a')).toHaveAttribute('href', 'https://github.com/hyfff1/quant-factor-weekly');
+  await expect(page.locator('.os-window[data-app="report"] iframe')).toHaveAttribute('src', '/report/index.html');
+  await expect(page.frameLocator('.os-window[data-app="report"] iframe').locator('h1')).toContainText('美股因子周报');
   await page.getByRole('button', { name: 'Run simulator', exact: true }).dblclick();
   await expect(page.locator('.os-window[data-app="runsim"]')).toContainText('In development');
   expect(failed).toEqual([]);

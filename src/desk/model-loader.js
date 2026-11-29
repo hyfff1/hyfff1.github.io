@@ -19,6 +19,7 @@ export async function loadOptionalDeskModel(fallback) {
     const root = gltf.scene;
     const missing = REQUIRED_NAMES.filter((name) => !root.getObjectByName(name));
     if (missing.length) throw new Error(`GLB is missing required objects: ${missing.join(', ')}`);
+    root.traverse((object) => { if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; } });
     const byName = (name) => root.getObjectByName(name);
     return {
       source: 'glb',

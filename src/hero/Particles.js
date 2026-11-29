@@ -18,7 +18,7 @@ export class Particles {
     this.geometry.setAttribute('aGroup', new THREE.BufferAttribute(groups, 1));
     this.geometry.setAttribute('aInfected', new THREE.BufferAttribute(infected, 1));
     this.material = new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      transparent: true, depthWrite: false, blending: THREE.NormalBlending,
       uniforms: {
         uMorph: { value: 0 }, uOpacity: { value: 0 }, uSize: { value: motion.hero.particles.sizePx },
         uStagger: { value: motion.hero.morph.stagger }, uColor: { value: new THREE.Color(color) },

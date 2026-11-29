@@ -110,11 +110,14 @@ export class DeskScene {
     this.pointerMove = (event) => {
       const hit = this.pick(event);
       this.hits.forEach((object) => {
-        if (!object?.material?.emissive) return;
-        object.material.emissive.set(hit === object ? '#332c1c' : '#000000');
-        object.material.emissiveIntensity = hit === object ? motion.desk.hover.emissive : 0;
+        const active = hit === object;
+        object?.traverse((child) => {
+          if (!child.material?.emissive) return;
+          child.material.emissive.set(active ? '#332c1c' : '#000000');
+          child.material.emissiveIntensity = active ? motion.desk.hover.emissive : 0;
+        });
       });
-      this.onHover(hit?.name || '');
+      this.onHover(hit?.name || '', event.clientX, event.clientY);
       this.canvas.style.cursor = hit ? 'pointer' : (this.state === 'DESK' ? 'grab' : 'default');
     };
     this.canvas.addEventListener('pointermove', this.pointerMove);
@@ -129,7 +132,9 @@ export class DeskScene {
     if (this.state !== 'DESK') return null;
     const pointer = new THREE.Vector2(event.clientX / innerWidth * 2 - 1, -event.clientY / innerHeight * 2 + 1);
     this.raycaster.setFromCamera(pointer, this.camera);
-    return this.raycaster.intersectObjects(this.hits, false)[0]?.object || null;
+    let object = this.raycaster.intersectObjects(this.hits.filter(Boolean), true)[0]?.object || null;
+    while (object && !this.hits.includes(object)) object = object.parent;
+    return object;
   }
 
   setState(state) {

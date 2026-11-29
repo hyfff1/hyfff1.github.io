@@ -1,16 +1,51 @@
 import { test, expect } from '@playwright/test';
 
-test('desk loads named placeholder scene, enters monitor, and returns with Escape', async ({ page }) => {
+async function waitCamera(page) {
+  await page.waitForFunction(async () => {
+    const s = window.__DESK_SCENE__;
+    const before = s.camera.position.toArray();
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    return s.camera.position.toArray().every((v, i) => Math.abs(v - before[i]) < 0.005);
+  });
+}
+
+async function deskObjectPoint(page, name) {
+  return page.evaluate((n) => {
+    const s = window.__DESK_SCENE__;
+    const object = s.model.root.getObjectByName(n);
+    const v = object.getWorldPosition(new (object.position.constructor)());
+    v.project(s.camera);
+    return { x: (v.x * 0.5 + 0.5) * innerWidth, y: (-v.y * 0.5 + 0.5) * innerHeight };
+  }, name);
+}
+
+async function clickDeskObject(page, name) {
+  const point = await deskObjectPoint(page, name);
+  await page.mouse.click(point.x, point.y);
+}
+
+async function backToDesk(page) {
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'DESK');
+  await waitCamera(page);
+}
+
+test('desk loads the GLB desk scene, enters monitor by clicking the 3D monitor, and returns with Escape', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/desk/');
   await page.waitForFunction(() => window.__DESK_READY__ === true);
-  expect(await page.evaluate(() => window.__DESK_MODEL_SOURCE__)).toBe('placeholder');
+  expect(await page.evaluate(() => window.__DESK_MODEL_SOURCE__)).toBe('glb');
   await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'IDLE');
   await page.getByRole('button', { name: 'Click anywhere to begin' }).click();
   await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'DESK');
-  await expect(page.locator('[data-desk-action="monitor"]')).toBeVisible();
-  await page.locator('[data-desk-action="monitor"]').click();
+  await waitCamera(page);
+  expect(await page.locator('.desk-tools').count()).toBe(0);
+  const point = await deskObjectPoint(page, 'monitor');
+  await page.mouse.move(point.x, point.y);
+  await expect(page.locator('.desk-hover')).toBeVisible();
+  await expect(page.locator('.desk-hover')).toContainText('Projects');
+  await page.mouse.click(point.x, point.y);
   await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'MONITOR');
   await expect(page.locator('.desk-monitor-frame')).toBeVisible();
   expect(await page.evaluate(() => window.__DESK_SCENE__.scene.getObjectByName('monitor_screen_cutout').renderOrder)).toBeLessThan(-100);
@@ -19,25 +54,29 @@ test('desk loads named placeholder scene, enters monitor, and returns with Escap
   expect(errors).toEqual([]);
 });
 
-test('coin, notebook, mug, lamp, sound and classic controls remain usable', async ({ page }) => {
+test('3D objects drive coin, notebook, mug and lamp; footer keeps classic and language only', async ({ page }) => {
   await page.goto('/desk/');
   await page.waitForFunction(() => window.__DESK_READY__ === true);
   await page.getByRole('button', { name: 'Click anywhere to begin' }).click();
-  await page.locator('[data-desk-action="coin"]').click();
+  await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'DESK');
+  await waitCamera(page);
+  await clickDeskObject(page, 'hit_coin');
   await page.waitForFunction(() => window.__DESK_COIN_FLIPPED__ === true);
   await expect(page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="runsim"]')).toBeVisible();
-  await page.locator('[data-desk-action="notebook"]').click();
+  await backToDesk(page);
+  await clickDeskObject(page, 'hit_notebook');
   await page.waitForFunction(() => window.__DESK_LAST_MESSAGE__?.app === 'education');
   await expect(page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="education"]')).toBeVisible();
-  await page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="education"] [data-window-close]').focus();
-  await page.keyboard.press('Escape');
-  await expect(page.locator('.desk-scene')).toHaveAttribute('data-state', 'DESK');
-  await page.locator('[data-desk-action="mug"]').click();
+  await backToDesk(page);
+  await clickDeskObject(page, 'hit_mug');
   await page.waitForFunction(() => window.__DESK_LAST_MESSAGE__?.app === 'contact');
-  await page.locator('[data-desk-action="lamp"]').click();
+  await backToDesk(page);
+  await clickDeskObject(page, 'hit_lamp');
   await expect(page.locator('.desk-scene')).toHaveAttribute('data-lamp', 'off');
-  await expect(page.getByRole('button', { name: 'Sound off' })).toBeVisible();
+  expect(await page.locator('.desk-sound').count()).toBe(0);
   await expect(page.getByRole('link', { name: 'Classic view' })).toHaveAttribute('href', '/#about');
+  await expect(page.locator('.desk-language button[data-lang="zh"]')).toBeVisible();
+  await expect(page.locator('.desk-language button[data-lang="en"]')).toBeVisible();
 });
 
 test('a failed 3D load exposes a direct Classic view link', async ({ page }) => {

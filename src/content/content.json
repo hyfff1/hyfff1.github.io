@@ -8,7 +8,7 @@
       "location": "Hong Kong",
       "email": "ab62211669@gmail.com",
       "github": "https://github.com/hyfff1",
-      "linkedin": ""
+      "linkedin": "https://www.linkedin.com/in/ericlam688"
     },
     "meta": {
       "title": "LAM Wan Fung (Eric) — Decision Analytics · FinTech · AI Agents",
@@ -36,10 +36,26 @@
       "playRumor": "Play rumor spread",
       "dataUpdated": "Data updated {date}",
       "chapters": [
-        { "id": "coin", "label": "01 · Money", "caption": "How money moves under stress." },
-        { "id": "network", "label": "02 · People", "caption": "How one rumor turns into a run." },
-        { "id": "bars", "label": "03 · Data", "caption": "A US-equity factor study that updates itself every week." },
-        { "id": "surface", "label": "04 · Decision", "caption": "Finding the best move under uncertainty." }
+        {
+          "id": "coin",
+          "label": "01 · Money",
+          "caption": "How money moves under stress."
+        },
+        {
+          "id": "network",
+          "label": "02 · People",
+          "caption": "How one rumor turns into a run."
+        },
+        {
+          "id": "bars",
+          "label": "03 · Data",
+          "caption": "A US-equity factor study that updates itself every week."
+        },
+        {
+          "id": "surface",
+          "label": "04 · Decision",
+          "caption": "Finding the best move under uncertainty."
+        }
       ]
     },
     "about": {
@@ -51,9 +67,18 @@
       "languages": "Cantonese · Mandarin · English",
       "skillsLabel": "Capabilities",
       "skills": [
-        { "name": "Finance & Quant", "items": "Factor research · IC/IR · Cost-aware backtests — see US Equity Factor Research" },
-        { "name": "Data", "items": "Python · SQL · SQLite · Pandas · R — see Non-JUPAS Database" },
-        { "name": "AI Agents", "items": "Natural-language workflows · Agent automation · Prompt design — see Video Automation" }
+        {
+          "name": "Finance & Quant",
+          "items": "Factor research · IC/IR · Cost-aware backtests — see US Equity Factor Research"
+        },
+        {
+          "name": "Data",
+          "items": "Python · SQL · SQLite · Pandas · R — see Non-JUPAS Database"
+        },
+        {
+          "name": "AI Agents",
+          "items": "Natural-language workflows · Agent automation · Prompt design — see Video Automation"
+        }
       ]
     },
     "experience": {
@@ -65,8 +90,8 @@
           "type": "Internal decision tool",
           "title": "Non-JUPAS Admissions Database",
           "bullets": [
-            "Cleaned and structured [待填] Telegram admissions records into SQLite, covering university, programme, CGPA, and offer status.",
-            "Built an invite-gated Chinese natural-language query system with FastAPI; [待填] advisers tested the workflow.",
+            "Cleaned and structured approx. 20,000 Telegram admissions records (2021-2026) into SQLite, covering university, programme, CGPA, and offer status.",
+            "Built an invite-gated Chinese natural-language query system with FastAPI and a read-only SQL layer; trialled by the advising team via a Cloudflare Tunnel.",
             "Added sample-size, median, range, and trend views to make admissions comparisons more explainable."
           ]
         },
@@ -76,7 +101,7 @@
           "title": "Daily Short-Video Automation",
           "bullets": [
             "Built a reusable Python and FFmpeg pipeline for vertical conversion, face masking, audio mixing, trimming, covers, and publishing copy.",
-            "Reduced production time from [待填] minutes to [待填] minutes per video while adding black-frame, blur, and audio checks."
+            "Reduced production time from 3 hours to 15 minutes per video while adding black-frame, blur, and audio checks."
           ]
         },
         {
@@ -106,11 +131,25 @@
           "problem": "How can weekly factor research stay reproducible, cost-aware, and honest about out-of-sample performance?",
           "approach": "Automates weekly data collection, financially motivated factors, IC/IR analysis, rolling selection, and cost-aware backtests against VOO.",
           "metrics": [
-            { "label": "Out-of-sample IC", "value": "[待填]" },
-            { "label": "Information ratio", "value": "[待填]" },
-            { "label": "Portfolio vs VOO", "value": "[待填]" }
+            {
+              "label": "OOS mean IC (best factor)",
+              "value": "+0.058"
+            },
+            {
+              "label": "Full-sample IR (low-vol factor)",
+              "value": "0.99"
+            },
+            {
+              "label": "OOS portfolio vs VOO",
+              "value": "+33.4% vs +27.5%"
+            }
           ],
-          "tech": ["Python", "Pandas", "Out-of-sample", "Backtest"],
+          "tech": [
+            "Python",
+            "Pandas",
+            "Out-of-sample",
+            "Backtest"
+          ],
           "url": "https://github.com/hyfff1/quant-factor-weekly",
           "image": ""
         },
@@ -120,10 +159,20 @@
           "problem": "Repetitive club statistics consumed time that could be spent on actual decisions.",
           "approach": "Led a five-person team, designed core relational tables, and implemented CRUD, joins, and batch import/export in SQL.",
           "metrics": [
-            { "label": "Time per statistical task", "value": "2h → 10min" },
-            { "label": "Team size", "value": "5" }
+            {
+              "label": "Time per statistical task",
+              "value": "2h → 10min"
+            },
+            {
+              "label": "Team size",
+              "value": "5"
+            }
           ],
-          "tech": ["SQL", "Database design", "Data modelling"],
+          "tech": [
+            "SQL",
+            "Database design",
+            "Data modelling"
+          ],
           "url": "",
           "image": ""
         }
@@ -133,8 +182,16 @@
       "kicker": "Education",
       "title": "Foundations",
       "items": [
-        { "date": "Expected 2029", "school": "The Hong Kong University of Science and Technology", "degree": "BEng in Decision Analytics" },
-        { "date": "HKCC · PolyU", "school": "Hong Kong Community College", "degree": "Associate in Statistics and Data Science" }
+        {
+          "date": "Expected 2029",
+          "school": "The Hong Kong University of Science and Technology",
+          "degree": "BEng in Industrial Engineering and Decision Analytics · Relevant coursework: Probability, Statistics, Regression Analysis"
+        },
+        {
+          "date": "Sep 2024 – Jun 2026",
+          "school": "Hong Kong Community College (HKCC), PolyU",
+          "degree": "Associate in Statistics and Data Science (with Distinction) · CGPA 3.82 · Dean's List, Semesters One and Two 2025/26 · Coursework (all ≥ A-): Database Systems (A+), Data Structures (A+), Big Data Analytics, Applied Computing, Calculus & Linear Algebra, Math Methods, Regression, Probability & Statistics, Management Science, Accounting, Economics"
+        }
       ]
     },
     "contact": {
@@ -148,7 +205,9 @@
       "resumeCn": "中文简历 ↓",
       "note": "Open to Decision Analytics, FinTech, data, and AI-agent opportunities."
     },
-    "footer": { "rights": "© 2026 LAM Wan Fung (Eric)" },
+    "footer": {
+      "rights": "© 2026 LAM Wan Fung (Eric)"
+    },
     "desk": {
       "title": "LWF — 3D Desk",
       "loading": "Preparing the room",
@@ -160,7 +219,6 @@
       "notebook": "Education",
       "mug": "Contact",
       "lamp": "Toggle lamp",
-      "sound": "Sound off",
       "loadingError": "The 3D room could not be loaded. You can still use the classic view."
     },
     "os": {
@@ -169,7 +227,6 @@
       "close": "Close window",
       "minimize": "Minimize window",
       "download": "Download résumé",
-      "reportUnavailable": "The weekly report is temporarily unavailable.",
       "runsimTitle": "Stablecoin Run Simulator",
       "runsimBody": "In development. The browser version will let you explore rumor credibility, cash reserves, and clarification timing over a 72-hour run.",
       "terminalHint": "Type help to list commands.",
@@ -204,7 +261,7 @@
       "location": "香港",
       "email": "ab62211669@gmail.com",
       "github": "https://github.com/hyfff1",
-      "linkedin": ""
+      "linkedin": "https://www.linkedin.com/in/ericlam688"
     },
     "meta": {
       "title": "LAM Wan Fung (Eric) — Decision Analytics · FinTech · AI Agents",
@@ -232,10 +289,26 @@
       "playRumor": "播放谣言扩散",
       "dataUpdated": "数据更新于 {date}",
       "chapters": [
-        { "id": "coin", "label": "01 · 钱", "caption": "我关心钱在压力下怎样流动。" },
-        { "id": "network", "label": "02 · 人", "caption": "一条谣言，怎样在人群里变成挤兑。" },
-        { "id": "bars", "label": "03 · 数据", "caption": "每周自动更新的美股因子研究。" },
-        { "id": "surface", "label": "04 · 决策", "caption": "在不确定里找最优解。" }
+        {
+          "id": "coin",
+          "label": "01 · 钱",
+          "caption": "我关心钱在压力下怎样流动。"
+        },
+        {
+          "id": "network",
+          "label": "02 · 人",
+          "caption": "一条谣言，怎样在人群里变成挤兑。"
+        },
+        {
+          "id": "bars",
+          "label": "03 · 数据",
+          "caption": "每周自动更新的美股因子研究。"
+        },
+        {
+          "id": "surface",
+          "label": "04 · 决策",
+          "caption": "在不确定里找最优解。"
+        }
       ]
     },
     "about": {
@@ -247,9 +320,18 @@
       "languages": "粤语 · 普通话 · English",
       "skillsLabel": "能力",
       "skills": [
-        { "name": "金融与量化", "items": "因子研究 · IC/IR · 含成本回测 — 见美股因子研究流水线" },
-        { "name": "数据", "items": "Python · SQL · SQLite · Pandas · R — 见 Non-JUPAS 数据库" },
-        { "name": "AI Agent", "items": "自然语言工作流 · Agent 自动化 · 提示设计 — 见短视频自动化" }
+        {
+          "name": "金融与量化",
+          "items": "因子研究 · IC/IR · 含成本回测 — 见美股因子研究流水线"
+        },
+        {
+          "name": "数据",
+          "items": "Python · SQL · SQLite · Pandas · R — 见 Non-JUPAS 数据库"
+        },
+        {
+          "name": "AI Agent",
+          "items": "自然语言工作流 · Agent 自动化 · 提示设计 — 见短视频自动化"
+        }
       ]
     },
     "experience": {
@@ -261,8 +343,8 @@
           "type": "内部决策工具",
           "title": "Non-JUPAS 升学数据库",
           "bullets": [
-            "清洗 [待填] 条 Telegram 录取记录并导入 SQLite，整理大学、学科、CGPA 和 Offer 状态等字段。",
-            "用 FastAPI 搭建带邀请码的中文自然语言查询系统，[待填] 名顾问试用。",
+            "清洗并整理约 20,000 条 Telegram 录取记录（2021–2026）并导入 SQLite，涵盖大学、学科、CGPA 和 Offer 状态等字段。",
+            "用 FastAPI 搭建带邀请码的中文自然语言查询系统，查询经只读 SQL 层执行；通过 Cloudflare Tunnel 供顾问团队试用。",
             "加入样本量、中位数、范围和趋势视图，让升学比较更可解释。"
           ]
         },
@@ -272,7 +354,7 @@
           "title": "每日短视频自动化",
           "bullets": [
             "用 Python 和 FFmpeg 搭建可复用流水线，完成竖屏转换、人脸马赛克、混音、裁剪、封面和发布文案。",
-            "把每条视频的制作时间从 [待填] 分钟降到 [待填] 分钟，并加入黑屏、模糊和音轨自检。"
+            "把每条视频的制作时间从 3 小时降到 15 分钟，并加入黑屏、模糊和音轨自检。"
           ]
         },
         {
@@ -302,11 +384,25 @@
           "problem": "怎样让每周因子研究可复现、计入成本，并诚实面对样本外表现？",
           "approach": "每周自动下载数据，计算基于金融逻辑的因子，统计 IC/IR，滚动选择因子，并进行与 VOO 对比的含成本回测。",
           "metrics": [
-            { "label": "样本外平均 IC", "value": "[待填]" },
-            { "label": "信息比率 IR", "value": "[待填]" },
-            { "label": "组合 vs VOO", "value": "[待填]" }
+            {
+              "label": "样本外平均 IC（最佳因子）",
+              "value": "+0.058"
+            },
+            {
+              "label": "全样本 IR（低波动因子）",
+              "value": "0.99"
+            },
+            {
+              "label": "样本外组合 vs VOO",
+              "value": "+33.4% vs +27.5%"
+            }
           ],
-          "tech": ["Python", "Pandas", "样本外验证", "回测"],
+          "tech": [
+            "Python",
+            "Pandas",
+            "样本外验证",
+            "回测"
+          ],
           "url": "https://github.com/hyfff1/quant-factor-weekly",
           "image": ""
         },
@@ -316,10 +412,20 @@
           "problem": "重复的社团统计工作占用了本可用于决策的时间。",
           "approach": "带领 5 人团队设计核心关系表，用 SQL 实现增删改查、关联查询和批量导入导出。",
           "metrics": [
-            { "label": "每项统计耗时", "value": "2 小时 → 10 分钟" },
-            { "label": "团队人数", "value": "5 人" }
+            {
+              "label": "每项统计耗时",
+              "value": "2 小时 → 10 分钟"
+            },
+            {
+              "label": "团队人数",
+              "value": "5 人"
+            }
           ],
-          "tech": ["SQL", "数据库设计", "数据建模"],
+          "tech": [
+            "SQL",
+            "数据库设计",
+            "数据建模"
+          ],
           "url": "",
           "image": ""
         }
@@ -329,8 +435,16 @@
       "kicker": "教育",
       "title": "学习经历",
       "items": [
-        { "date": "预计 2029 年毕业", "school": "香港科技大学", "degree": "决策分析工程学士" },
-        { "date": "HKCC · 理大", "school": "香港专上学院", "degree": "统计与数据科学副学士" }
+        {
+          "date": "预计 2029 年毕业",
+          "school": "香港科技大学",
+          "degree": "工业工程与决策分析工程学士 · 相关课程：概率、统计、回归分析"
+        },
+        {
+          "date": "2024 年 9 月 – 2026 年 6 月",
+          "school": "香港专上学院（HKCC · 理大）",
+          "degree": "统计与数据科学副学士（优异成绩毕业）· CGPA 3.82 · 2025/26 学年第一、二学期院长嘉许名单 · 课程（全部 ≥ A-）：数据库系统（A+）、数据结构（A+）、大数据分析、应用计算、微积分与线性代数、数学方法、回归分析、概率与统计、管理科学、会计、经济"
+        }
       ]
     },
     "contact": {
@@ -344,7 +458,9 @@
       "resumeCn": "下载中文简历 ↓",
       "note": "关注决策分析、金融科技、数据和 AI Agent 方向机会。"
     },
-    "footer": { "rights": "© 2026 LAM Wan Fung (Eric)" },
+    "footer": {
+      "rights": "© 2026 LAM Wan Fung (Eric)"
+    },
     "desk": {
       "title": "LWF — 3D 书桌",
       "loading": "正在准备房间",
@@ -356,7 +472,6 @@
       "notebook": "教育",
       "mug": "联系我",
       "lamp": "开关台灯",
-      "sound": "音效关闭",
       "loadingError": "3D 房间暂时无法加载，你仍可使用简洁版。"
     },
     "os": {
@@ -365,7 +480,6 @@
       "close": "关闭窗口",
       "minimize": "最小化窗口",
       "download": "下载简历",
-      "reportUnavailable": "因子周报暂时无法加载。",
       "runsimTitle": "稳定币挤兑模拟器",
       "runsimBody": "开发中。网页版将支持调整谣言可信度、现金占比和澄清时间，观察 72 小时内的挤兑过程。",
       "terminalHint": "输入 help 查看命令。",
