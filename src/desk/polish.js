@@ -151,10 +151,14 @@ function addProps(parent) {
   const mat = new THREE.Mesh(new RoundedBoxGeometry(2.3, 0.014, 1.0, 3, 0.006), std('#2c302b', 0.95));
   mat.position.set(0, DESK_TOP + 0.007, 0.56); mat.receiveShadow = true; props.add(mat);
   // 盆栽
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.26, 32), std('#b9775c', 0.8));
+  // 花盆開口（不加頂蓋），泥土低於盆沿：避免兩個面同高造成閃爍
+  const potMat = std('#b9775c', 0.8); potMat.side = THREE.DoubleSide;
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.26, 32, 1, true), potMat);
+  const potBottom = new THREE.Mesh(new THREE.CircleGeometry(0.15, 32), potMat);
+  potBottom.rotation.x = -Math.PI / 2; potBottom.position.set(-2.15, DESK_TOP + 0.002, -0.8); props.add(potBottom);
   pot.position.set(-2.15, DESK_TOP + 0.13, -0.8); pot.castShadow = true; props.add(pot);
-  const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.185, 0.185, 0.02, 32), std('#2b2119', 1));
-  soil.position.set(-2.15, DESK_TOP + 0.25, -0.8); props.add(soil);
+  const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.186, 0.18, 0.03, 32), std('#2b2119', 1));
+  soil.position.set(-2.15, DESK_TOP + 0.215, -0.8); props.add(soil);
   const leafGeo = new THREE.SphereGeometry(0.11, 16, 12); leafGeo.scale(0.45, 1.6, 0.12);
   const greens = ['#5f8a5c', '#6f9b66', '#4f7a50', '#7aa56f'];
   for (let i = 0; i < 9; i += 1) {
@@ -207,6 +211,12 @@ function fixMug(root) {
     handle.position.set(mug.position.x + 0.27, mug.position.y + 0.02, mug.position.z);
     handle.rotation.set(0, 0, 0);
   }
+}
+
+function fixNotebook(root) {
+  // 綁帶與書本等長，前後端面重合會閃爍：綁帶略長、略高，包住書本
+  const band = root.getObjectByName('notebook_band');
+  if (band) band.scale.set(1.04, 1.06, 1.012);
 }
 
 function fixMonitor(root) {
@@ -268,7 +278,7 @@ function fixLamp(root) {
 
 export function polishScene({ scene, key, root }) {
   bevelBoxes(root);
-  fixMug(root); fixMonitor(root); fixCoin(root); fixLamp(root);
+  fixMug(root); fixNotebook(root); fixMonitor(root); fixCoin(root); fixLamp(root);
   tuneMaterials(root);
   addContactShadows(root, blobTexture());
   const props = addProps(root);
