@@ -24,6 +24,11 @@ function renderSide(c) {
       <h1 data-i18n="identity.name">${escapeHtml(c.identity.name)}</h1>
       <p class="role" data-i18n="identity.role">${escapeHtml(c.identity.role)}</p>
       <p class="tagline" data-i18n="identity.tagline">${escapeHtml(c.identity.tagline)}</p>
+      <div class="side-resume">
+        <span class="side-resume-label" data-i18n="nav.resume">${escapeHtml(c.nav.resume)}</span>
+        <a class="button primary" href="/resume/LAM_Wan_Fung_Resume_EN.pdf" download aria-label="Download English résumé">EN ↓</a>
+        <a class="button" href="/resume/LAM_Wan_Fung_Resume_CN.pdf" download aria-label="下载中文简历">中文 ↓</a>
+      </div>
     </div>
     <nav class="nav" aria-label="${escapeHtml(c.nav.primary)}">
       ${nav.map((id) => `<a href="#${id}" data-section="${id}"><span class="nav-line"></span><span data-i18n="nav.${id}">${escapeHtml(c.nav[id])}</span></a>`).join('')}

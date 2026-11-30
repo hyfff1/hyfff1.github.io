@@ -1,6 +1,6 @@
 import './styles.css';
 import { motion } from '../config/motion.js';
-import { getContent } from '../shared/i18n.js';
+import { getContent, getLanguage } from '../shared/i18n.js';
 import { shouldUseStatic3D, isReducedMotion } from '../shared/motion-utils.js';
 
 function shell(forceStatic = false) {
@@ -9,6 +9,7 @@ function shell(forceStatic = false) {
   return `<section class="hero-experience ${lite ? 'hero-static' : ''}" style="height:${lite ? 'auto' : `${motion.hero.heightVh}vh`}" aria-label="${c.hero.eyebrow}">
     <div class="hero-sticky">
       ${lite ? '<div class="hero-static-art" aria-hidden="true"></div>' : '<canvas id="hero-canvas" aria-hidden="true"></canvas>'}
+      <a class="hero-resume" href="/resume/LAM_Wan_Fung_Resume_${getLanguage() === 'zh' ? 'CN' : 'EN'}.pdf" download>${c.nav.resume} ↓</a>
       <div class="hero-identity"><p class="eyebrow">${c.hero.eyebrow}</p><p class="hero-name">${c.identity.name}</p><p class="role">${c.hero.role}</p></div>
       <div class="hero-caption">${c.hero.chapters.map((chapter, index) => `<div class="hero-caption-item ${lite || index === 0 ? 'active' : ''}" data-caption="${index}"><span>${chapter.label}</span><p>${chapter.caption}</p>${chapter.id === 'bars' ? '<div class="hero-data-note" data-factor-note hidden></div>' : ''}</div>`).join('')}</div>
       ${lite ? '' : `<button class="hero-network-action" type="button" hidden>${c.hero.playRumor}</button><div id="hero-tooltip" role="status" hidden></div><a class="hero-skip" href="#about">${c.hero.skip}</a><nav class="hero-chapters" aria-label="${c.hero.eyebrow}">${c.hero.chapters.map((chapter, index) => `<button class="hero-chapter ${index === 0 ? 'active' : ''}" type="button" data-chapter="${index}" aria-label="${chapter.label}"></button>`).join('')}</nav><div class="hero-scroll">${c.hero.scroll} ↓</div>`}

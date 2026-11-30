@@ -21,6 +21,7 @@
       "education": "Education",
       "contact": "Contact",
       "desk": "Enter my 3D desk →",
+      "resume": "Download résumé",
       "classic": "Classic view",
       "language": "Language",
       "primary": "Primary navigation"
@@ -274,6 +275,7 @@
       "education": "教育",
       "contact": "联系",
       "desk": "进入我的 3D 书桌 →",
+      "resume": "下载简历",
       "classic": "简洁版",
       "language": "语言",
       "primary": "主要导航"

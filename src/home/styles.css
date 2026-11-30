@@ -87,6 +87,9 @@ h3 { margin: 0; font-size: 18px; line-height: 1.4; }
 .project-link { display: inline-block; margin-top: 24px; color: var(--accent-dark); font-family: var(--mono); font-size: 12px; }
 .disclaimer { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
 .project-thumb { width: 100%; height: auto; margin-top: 20px; opacity: .92; transition: transform 300ms, opacity 300ms; }
+.side-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px; }
+.side-resume-label { width: 100%; color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.side-resume .button { min-height: 40px; padding: 6px 16px; font-size: 13px; }
 .contact-links, .resume-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 6px; font-size: 14px; font-weight: 600; transition: background 150ms, color 150ms; }
 .button:hover, .button.primary { background: var(--ink); color: var(--surface); }

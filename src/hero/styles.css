@@ -15,7 +15,9 @@
 .hero-chapter { position: relative; width: 44px; height: 44px; border: 0; background: transparent; }
 .hero-chapter::after { content: ""; position: absolute; top: 18px; left: 18px; width: 7px; height: 7px; border: 1px solid #a3a59d; border-radius: 50%; transition: background 200ms, transform 200ms; }
 .hero-chapter.active::after { background: #e5484d; border-color: #e5484d; transform: scale(1.35); }
-.hero-skip { position: absolute; top: 24px; right: 24px; z-index: 3; min-height: 44px; padding: 10px 12px; color: #d5d5cf; font-family: var(--mono); font-size: 11px; }
+.hero-resume { position: absolute; top: 20px; right: 24px; z-index: 4; display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid #d9b46a; border-radius: 999px; background: #d9b46a; color: #111311; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .02em; transition: background 150ms, color 150ms; }
+.hero-resume:hover, .hero-resume:focus-visible { background: transparent; color: #d9b46a; }
+.hero-skip { position: absolute; top: 74px; right: 24px; z-index: 3; min-height: 44px; padding: 10px 12px; color: #d5d5cf; font-family: var(--mono); font-size: 11px; }
 .hero-scroll { position: absolute; right: 48px; bottom: 40px; z-index: 2; color: #a3a59d; font-family: var(--mono); font-size: 10px; animation: hero-hint 1.6s ease-in-out infinite; }
 @keyframes hero-hint { 50% { transform: translateY(6px); } }
 .hero-static { height: auto; min-height: 100vh; min-height: 100dvh; }
