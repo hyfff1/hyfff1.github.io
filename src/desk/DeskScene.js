@@ -73,13 +73,13 @@ export class DeskScene {
       previous.traverse((object) => { object.geometry?.dispose(); object.material?.dispose?.(); });
       this.model = model;
       this.scene.add(model.root);
+      if (source === 'glb') polishScene({ scene: this.scene, key: this.key, root: model.root });
       for (const object of [this.scene.getObjectByName('monitor_screen_cutout'), this.screen]) {
         object.position.copy(model.screenAnchor.position);
         object.position.z += object === this.screen ? 0.025 : 0.01;
       }
       this.steam.position.copy(model.steamAnchor.position);
       this.hits = ['monitor', 'hit_coin', 'hit_notebook', 'hit_mug', 'hit_lamp'].map((name) => model.root.getObjectByName(name));
-      if (source === 'glb') polishScene({ scene: this.scene, key: this.key, root: model.root });
       this.setState(this.state);
     }
     window.__DESK_MODEL_SOURCE__ = source;

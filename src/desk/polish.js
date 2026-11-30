@@ -128,7 +128,7 @@ function tuneMaterials(root) {
 
 function addContactShadows(parent, texture) {
   const spots = [
-    [0, 0.5, -0.44, 1.2, 0.8], [0, 0.55, 0.55, 2.0, 0.9], [-1.55, -0.6, 0, 0.9, 0.9], [1.65, 0.38, 0, 1.4, 1.5],
+    [0, 0.5, -0.44, 1.2, 0.8], [0, 0.55, 0.55, 2.0, 0.9], [-1.95, -0.22, 0, 0.9, 0.9], [1.65, 0.38, 0, 1.4, 1.5],
     [-1.75, 0.45, 0, 0.7, 0.7], [2.05, -0.75, 0, 0.9, 0.9], [-2.15, -0.8, 0, 0.9, 0.9],
   ];
   const mat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, opacity: 0.85 });
@@ -138,7 +138,7 @@ function addContactShadows(parent, texture) {
     mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, DESK_TOP + 0.003, z); mesh.renderOrder = 1;
     group.add(mesh);
   };
-  place(0, -0.44, 1.3, 0.8); place(0, 0.55, 2.1, 0.95); place(-1.55, -0.6, 0.95, 0.95); place(1.65, 0.38, 1.35, 1.5);
+  place(0, -0.44, 1.3, 0.8); place(0, 0.55, 2.1, 0.95); place(-1.95, -0.22, 0.95, 0.95); place(1.65, 0.38, 1.35, 1.5);
   place(-1.75, 0.45, 0.7, 0.7); place(2.05, -0.75, 0.9, 0.9); place(-2.15, -0.8, 0.8, 0.8);
   void spots;
   parent.add(group);
@@ -182,8 +182,93 @@ function addProps(parent) {
   return props;
 }
 
+
+// ---- 修正三個物件：馬克杯（原為無底無口的開口圓管）、硬幣（半截埋進桌面）、台燈底座 ----
+function fixMug(root) {
+  const mug = root.getObjectByName('hit_mug');
+  if (!mug?.isMesh) return;
+  const profile = [
+    [0, -0.29], [0.2, -0.29], [0.245, -0.275], [0.262, -0.24], [0.275, 0.1], [0.29, 0.28],
+    [0.292, 0.295], [0.28, 0.305], [0.262, 0.298], [0.255, 0.28], [0.238, -0.2], [0.22, -0.24], [0, -0.24],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  // 馬克杯原位置與顯示器厚度重疊：整體移到屏幕左前方，離開機身。
+  const target = new THREE.Vector3(-1.95, mug.position.y, -0.22);
+  const delta = target.clone().sub(mug.position);
+  ['hit_mug', 'mug_coffee', 'mug_handle', 'steam_anchor'].forEach((name) => root.getObjectByName(name)?.position.add(delta));
+  mug.geometry = new THREE.LatheGeometry(profile, 64);
+  mug.material.side = THREE.DoubleSide;
+  const coffee = root.getObjectByName('mug_coffee');
+  if (coffee) { coffee.position.y = 0.55; coffee.scale.set(0.86, 1, 0.86); }
+  const handle = root.getObjectByName('mug_handle');
+  if (handle) {
+    const torus = new THREE.TorusGeometry(0.15, 0.036, 16, 40, Math.PI);
+    torus.rotateZ(-Math.PI / 2);
+    handle.geometry = torus;
+    handle.position.set(mug.position.x + 0.27, mug.position.y + 0.02, mug.position.z);
+    handle.rotation.set(0, 0, 0);
+  }
+}
+
+function fixMonitor(root) {
+  // 支架原來探出屏幕平面（z -0.54 ± 0.07 > 機身前面 -0.5）：移到機身背後，底座相應後移。
+  const stand = root.getObjectByName('monitor_stand');
+  const foot = root.getObjectByName('monitor_foot');
+  if (stand) stand.position.z = -0.7;
+  if (foot) foot.position.z = -0.62;
+}
+
+function fixCoin(root) {
+  const coin = root.getObjectByName('hit_coin');
+  if (!coin) return;
+  const radius = new THREE.Box3().setFromBufferAttribute(coin.geometry.attributes.position).getSize(new THREE.Vector3()).x / 2;
+  const standH = 0.05;
+  coin.position.y = DESK_TOP + standH + radius - 0.02;
+  const stand = new THREE.Mesh(
+    new RoundedBoxGeometry(0.36, standH, 0.16, 3, 0.015),
+    new THREE.MeshStandardMaterial({ color: '#2b2f2b', roughness: 0.5, metalness: 0.3 }),
+  );
+  stand.position.set(coin.position.x, DESK_TOP + standH / 2, coin.position.z);
+  stand.castShadow = stand.receiveShadow = true;
+  root.add(stand);
+  // 硬幣正反面：金色壓印圖案（圓環 + LWF），以貼圖圓片疊在兩面
+  const size = new THREE.Box3().setFromBufferAttribute(coin.geometry.attributes.position).getSize(new THREE.Vector3());
+  const halfThick = size.y / 2;
+  const face = new THREE.MeshStandardMaterial({
+    map: canvasTexture(256, (g, n) => {
+      const gr = g.createRadialGradient(n * 0.4, n * 0.38, 10, n / 2, n / 2, n / 2);
+      gr.addColorStop(0, '#f1d58f'); gr.addColorStop(0.7, '#d2a850'); gr.addColorStop(1, '#a8802f');
+      g.fillStyle = gr; g.fillRect(0, 0, n, n);
+      g.strokeStyle = 'rgba(110,78,20,0.85)'; g.lineWidth = 7;
+      g.beginPath(); g.arc(n / 2, n / 2, n * 0.4, 0, Math.PI * 2); g.stroke();
+      g.lineWidth = 2; g.beginPath(); g.arc(n / 2, n / 2, n * 0.34, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = 'rgba(100,70,18,0.9)'; g.font = `700 ${n * 0.26}px Georgia, serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('LWF', n / 2, n / 2 + n * 0.01);
+    }),
+    roughness: 0.3, metalness: 0.85, envMapIntensity: 1.5,
+  });
+  const disc = new THREE.CircleGeometry(radius * 0.97, 64);
+  [1, -1].forEach((side) => {
+    const m = new THREE.Mesh(disc, face);
+    m.rotation.x = -side * Math.PI / 2; m.position.y = side * (halfThick + 0.001);
+    coin.add(m);
+  });
+}
+
+function fixLamp(root) {
+  const base = root.getObjectByName('lamp_base');
+  if (!base?.isMesh) return;
+  const profile = [
+    [0, -0.04], [0.375, -0.04], [0.39, -0.03], [0.395, 0.0], [0.37, 0.02], [0.3, 0.036], [0.12, 0.046], [0, 0.045],
+  ].map(([r, y]) => new THREE.Vector2(r, y));
+  base.geometry = new THREE.LatheGeometry(profile, 64);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 0.09, 32), base.material);
+  collar.position.set(0, 0.075, 0); collar.castShadow = true;
+  base.parent?.add(collar);
+}
+
 export function polishScene({ scene, key, root }) {
   bevelBoxes(root);
+  fixMug(root); fixMonitor(root); fixCoin(root); fixLamp(root);
   tuneMaterials(root);
   addContactShadows(root, blobTexture());
   const props = addProps(root);
