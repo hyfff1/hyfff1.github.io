@@ -20,12 +20,11 @@ export const motion = {
       cameraZ: [7.6, 8.4, 9.2, 8.2, 8.8],
     }, // H3/H4 Mint 金屬鑄造
     parallax: { max: 0.15, damping: 0.05 }, // H4
-    parallax: { max: 0.15, damping: 0.05 }, // H4
     scrubSec: 1, // H5
     morph: { stagger: 0.3, ease: 'power2.inOut' }, // H6
     network: { nodes: 40, k: 4, rewire: 0.1, hopDelayMs: 120, infected: '#e5484d', autoplayAt: 0.3, seed: 42 }, // H7
     bars: { cols: 8, rows: 6, hoverLift: 0.15, curveStart: 0.62 }, // H8
-    surface: { grid: 60, ballRollMs: 2000, ripple: 0.05 }, // H9
+    surface: { grid: 60, ballRollMs: 2000, ripple: 0.05, pointerBoost: 1.9, pointerRadius: 0.9, pointerFollow: 0.12 }, // H9（鼠標附近起伏 = ripple × (1 + pointerBoost)，上限仍 < 0.15）
     exit: { distance: 3 }, // H10
     static: { mobileMaxPx: 767 }, // H11
     navigation: { jumpSec: 1.2, hintPeriodSec: 1.6, captionMs: 400 }, // H12
@@ -49,7 +48,7 @@ export const motion = {
     monitor: { width: 1280, height: 1024, viewportRatio: 0.8 }, // D6
     coin: { flipMs: 800 }, // D7
     notebook: { app: 'education' }, // D8
-    mug: { steamMultiplier: 2 }, // D9
+    mug: { steamMultiplier: 2, hoverEaseSec: 0.15, hoverOpacity: 0.55, baseOpacity: 0.3 }, // D9
     lamp: { transitionMs: 400 }, // D10
     filter: { opacity: 0.12 }, // D11
     sound: { enabled: false, volume: 0.2 }, // D12

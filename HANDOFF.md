@@ -1,14 +1,22 @@
 # 交接說明 — LWF 個人網站（給下一位 Agent）
 
-最後更新：2026-11-29 08:45（第二、三節完成後）。**先讀 `AGENTS.md`（最高規則），再讀本文件。**
+最後更新：2026-11-29 23:10（補齊驗收缺口後）。**先讀 `AGENTS.md`（最高規則），再讀本文件。**
 
-## 0. 倉庫與分支狀態
+## 0. 倉庫與分支狀態（2026-11-29 晚核對）
 
-- 正式站：`D:\用户文件\桌面\hyfff1.github.io`，分支 `redesign`，**所有修改未 commit、未 push、未發布**（使用者明確要求，除非他開口否則不要提交或上线）。
-- 已修改未提交：`src/config/motion.js`、`src/hero/HeroScene.js`、`src/hero/Particles.js`、`src/hero/styles.css`、`tests/hero-chapters.spec.js`、`docs/motion-spec.md`、`docs/acceptance.md`、`src/content/content.json`、`src/home/render.js`、`src/os/apps.js`、`src/os/styles.css`、`src/desk/main.js`、`src/desk/styles.css`、`src/desk/DeskScene.js`、`src/desk/model-loader.js`、`tests/desk.spec.js`、`tests/os.spec.js`、`scripts/capture-hero.mjs`。
-- 新增未追蹤：`HANDOFF.md`、`scripts/build-desk-model.py`、`public/models/desk.glb`、`public/report/index.html`；`public/models/desk-manifest.json` 已改指 `desk.glb`。
-- 原型專案：`D:\用户文件\桌面\homepage-3d-studies`（Mint／Atlas／Flux 三方向，使用者已選 **Mint**，原型已完成，勿再改）。
-- 因子倉庫：`D:\用户文件\桌面\quant-factor-weekly`（本次從 GitHub clone，純本地研究用，勿推送）。
+- 正式站：`D:\用户文件\桌面\hyfff1.github.io`，分支 `redesign`。**git 實際狀態**：`redesign`、`main`、`origin/main`、`origin/redesign` 都指向 `d7c9812`（Mint 首頁、書桌改造、真實 CV 已提交並推送；倉庫有 `deploy.yml`，線上很可能已自動部署，**我沒有去線上確認**）。
+- 2026-11-30：使用者要求發布，修改已 commit 並推送（含 3D Desk 黑屏修復、中文簡歷 `_CN.pdf` 為英文版的簡體中文翻譯）。
+- 原型專案：`D:\用户文件\桌面\homepage-3d-studies`（Mint／Atlas／Flux，已選 **Mint**，勿再改）。
+- 因子倉庫：`D:\用户文件\桌面\quant-factor-weekly`（純本地研究用，勿推送）。
+- **環境提醒**：設備 VM 的 `node_modules` 是 Windows 版、沒有瀏覽器且下載被擋，不能在那裡跑 `build`／Playwright；本次驗證在雲端容器完成，請在本機再跑一次完整檢查。
+
+## 0.5 2026-11-29 晚完成（詳見 `docs/acceptance.md` 末節）
+
+- 補齊缺口：H9 鼠標起伏、D1 百分比進度、D2 移出屏幕 1 秒回 DESK、D9 懸停熱氣 ×2、G4 書桌聚光、M8 項目縮略圖（真實週報截圖）、M6 下劃線方向修正。
+- 補自動化測試：H4／H9／H12／M2／M3／M6／M8／G4／D1／D2／D9／O5／O6，另有「真實鼠標操作 MONITOR 屏幕」。
+- 修了兩個真 bug：scrub 補間停止滾動後不更新（點章節圓點進度卡住）；MONITOR 時 3D 畫布擋住屏幕。
+- 按使用者要求刪除了台燈點擊的瀏覽器測試（不穩定；台燈功能本身未動）。
+- **使用者決定不做 M1（因子週報自動更新）**，下方第 5 節保留僅作參考，勿主動開工。
 
 ## 1. 已完成（本機驗證過）
 

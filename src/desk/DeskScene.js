@@ -104,6 +104,8 @@ export class DeskScene {
     this.steam = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(positions, 3)), new THREE.PointsMaterial({ color: '#e5e2d8', size: 0.035, transparent: true, opacity: 0.3, depthWrite: false }));
     this.steam.position.copy(this.model.steamAnchor.position); this.scene.add(this.steam);
     this.steamBoost = 1;
+    this.steamHover = false;
+    this.steamFactor = 1;
   }
 
   bindPointer() {
@@ -117,6 +119,7 @@ export class DeskScene {
           child.material.emissiveIntensity = active ? motion.desk.hover.emissive : 0;
         });
       });
+      this.steamHover = hit?.name === 'hit_mug';
       this.onHover(hit?.name || '', event.clientX, event.clientY);
       this.canvas.style.cursor = hit ? 'pointer' : (this.state === 'DESK' ? 'grab' : 'default');
     };
@@ -149,6 +152,9 @@ export class DeskScene {
     this.controls.enabled = state === 'DESK';
     this.controls.autoRotate = state === 'IDLE';
     this.iframe.style.pointerEvents = state === 'MONITOR' ? 'auto' : 'none';
+    // 畫布 z-index 高於 CSS3D 層：MONITOR 時必須讓出指針事件，否則屏幕內的 LWF-OS 點不到，
+    // 也收不到 pointerenter/pointerleave（D2 依賴它）。
+    this.canvas.style.pointerEvents = state === 'MONITOR' ? 'none' : '';
   }
 
   action(action) {
@@ -175,9 +181,15 @@ export class DeskScene {
       ? Math.sin(this.clock.elapsedTime) * motion.desk.idle.float
       : 0;
     this.controls.update();
+    // D9：懸停或點擊咖啡杯時熱氣強度 ×steamMultiplier，並平滑過渡、同時變濃。
+    const mug = motion.desk.mug;
+    const steamTarget = Math.max(this.steamBoost, this.steamHover ? mug.steamMultiplier : 1);
+    this.steamFactor += (steamTarget - this.steamFactor) * (1 - Math.exp(-delta / mug.hoverEaseSec));
+    const steamMix = (this.steamFactor - 1) / Math.max(0.001, mug.steamMultiplier - 1);
+    this.steam.material.opacity = mug.baseOpacity + (mug.hoverOpacity - mug.baseOpacity) * Math.min(1, Math.max(0, steamMix));
     const positions = this.steam.geometry.attributes.position;
     for (let i = 0; i < positions.count; i += 1) {
-      let y = positions.getY(i) + delta * 0.18 * this.steamBoost;
+      let y = positions.getY(i) + delta * 0.18 * this.steamFactor;
       if (y > 0.9) y = 0;
       positions.setY(i, y);
     }

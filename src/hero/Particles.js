@@ -24,13 +24,15 @@ export class Particles {
         uStagger: { value: motion.hero.morph.stagger }, uColor: { value: new THREE.Color(color) },
         uInfectedColor: { value: new THREE.Color(motion.hero.network.infected) },
         uHoverGroup: { value: -1 }, uHoverLift: { value: 0 }, uRipple: { value: 0 }, uTime: { value: 0 },
+        uPointer: { value: new THREE.Vector2(0, 0) }, uPointerBoost: { value: 0 }, uPointerRadius: { value: motion.hero.surface.pointerRadius },
       },
       vertexShader: `
         attribute vec3 aTarget;
         attribute float aDelay;
         attribute float aGroup;
         attribute float aInfected;
-        uniform float uMorph, uSize, uStagger, uHoverGroup, uHoverLift, uRipple, uTime;
+        uniform float uMorph, uSize, uStagger, uHoverGroup, uHoverLift, uRipple, uTime, uPointerBoost, uPointerRadius;
+        uniform vec2 uPointer;
         varying float vAlpha, vInfected;
         void main() {
           float delay = aDelay * uStagger;
@@ -38,7 +40,9 @@ export class Particles {
           local = local * local * (3.0 - 2.0 * local);
           vec3 transformed = mix(position, aTarget, local);
           if (abs(aGroup - uHoverGroup) < 0.5) transformed.y += uHoverLift;
-          transformed.y += sin(transformed.x * 4.0 + uTime * 2.0) * cos(transformed.z * 3.0 + uTime) * uRipple;
+          vec2 toPointer = transformed.xz - uPointer;
+          float near = exp(-dot(toPointer, toPointer) / max(0.01, uPointerRadius));
+          transformed.y += sin(transformed.x * 4.0 + uTime * 2.0) * cos(transformed.z * 3.0 + uTime) * uRipple * (1.0 + uPointerBoost * near);
           vec4 mvPosition = modelViewMatrix * vec4(transformed, 1.0);
           gl_Position = projectionMatrix * mvPosition;
           gl_PointSize = uSize * (10.0 / max(1.0, -mvPosition.z));
@@ -95,6 +99,7 @@ export class Particles {
     this.material.uniforms.uHoverGroup.value = index;
     this.material.uniforms.uHoverLift.value = index >= 0 ? lift : 0;
   }
+  setPointerRipple(x, z, boost) { this.material.uniforms.uPointer.value.set(x, z); this.material.uniforms.uPointerBoost.value = boost; }
   setRipple(value, time = 0) { this.material.uniforms.uRipple.value = value; this.material.uniforms.uTime.value = time; }
   dispose() { this.geometry.dispose(); this.material.dispose(); }
 }

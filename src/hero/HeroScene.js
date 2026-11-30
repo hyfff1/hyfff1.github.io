@@ -110,6 +110,8 @@ export class HeroScene {
     this.autoplayed = false;
     this.captureMode = new URLSearchParams(location.search).get('capture') === '1';
     this.pointer = { x: 0, y: 0 };
+    this.pointerMoved = false;
+    this.surfacePointer = { x: 0, z: 0 };
     this.parallax = { x: 0, y: 0 };
     this.lowQuality = (navigator.hardwareConcurrency || 8) <= motion.hero.particles.lowCores;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !this.lowQuality, alpha: true, powerPreference: 'high-performance' });
@@ -148,10 +150,12 @@ export class HeroScene {
     this.createDecisionBall();
     this.raycaster = new THREE.Raycaster();
     this.scrollState = { value: 0 };
+    // H5：scrub 的跟隨補間在停止滾動後仍會繼續走完；onUpdate 必須掛在時間軸（每個補間幀觸發），
+    // 掛在 scrollTrigger 上只會在滾動位置改變時觸發，導致點擊章節圓點後進度停在目標前一點點。
     this.timeline = gsap.timeline({
+      onUpdate: () => this.setProgress(this.scrollState.value),
       scrollTrigger: {
         trigger: hero, start: 'top top', end: 'bottom bottom', scrub: motion.hero.scrubSec,
-        onUpdate: () => this.setProgress(this.scrollState.value),
       },
     }).to(this.scrollState, { value: 1, ease: 'none' });
     this.bindEvents();
@@ -321,6 +325,7 @@ export class HeroScene {
     this.onPointer = (event) => {
       this.pointer.x = (event.clientY / innerHeight - 0.5) * 2;
       this.pointer.y = (event.clientX / innerWidth - 0.5) * 2;
+      this.pointerMoved = true;
       this.updateHover(event);
     };
     addEventListener('pointermove', this.onPointer, { passive: true });
@@ -436,6 +441,7 @@ export class HeroScene {
       );
     }
     this.particles.setRipple(surfaceActive ? motion.hero.surface.ripple : 0);
+    if (!surfaceActive) this.particles.setPointerRipple(this.surfacePointer.x, this.surfacePointer.z, 0);
     if (!networkActive && this.infected.size) this.clearInfection();
     if (this.progress >= motion.hero.network.autoplayAt && this.progress < 0.45 && !this.autoplayed) {
       this.autoplayed = true;
@@ -461,7 +467,14 @@ export class HeroScene {
     this.camera.position.z = cameraDistance(this.progress);
     this.camera.lookAt(0.35, this.progress >= 0.7 && this.progress < 0.9 ? -0.15 : 0, 0);
     this.world.position.y = Math.sin(elapsed * 0.7) * config.float;
-    if (this.progress >= 0.7 && this.progress < 0.9) this.particles.setRipple(motion.hero.surface.ripple, elapsed);
+    if (this.progress >= 0.7 && this.progress < 0.9) {
+      // H9：把鼠標位置映射到曲面坐標（x ±2.3、z ±1.9），附近的粒子起伏加強。
+      const follow = motion.hero.surface.pointerFollow;
+      this.surfacePointer.x += (this.pointer.y * 2.3 - this.surfacePointer.x) * follow;
+      this.surfacePointer.z += (this.pointer.x * 1.9 - this.surfacePointer.z) * follow;
+      this.particles.setRipple(motion.hero.surface.ripple, elapsed);
+      this.particles.setPointerRipple(this.surfacePointer.x, this.surfacePointer.z, this.pointerMoved ? motion.hero.surface.pointerBoost : 0);
+    }
     this.renderer.render(this.scene, this.camera);
     this.frames += 1;
     const now = performance.now();

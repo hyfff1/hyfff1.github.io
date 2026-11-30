@@ -10,15 +10,21 @@ button:focus-visible,a:focus-visible { outline:2px solid var(--gold); outline-of
 .desk-css-layer { z-index:1; pointer-events:none; }
 .desk-css-renderer { top:0; left:0; }
 .desk-webgl { z-index:2; display:block; touch-action:none; }
-.desk-noise { z-index:3; pointer-events:none; opacity:.12; mix-blend-mode:soft-light; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.5' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
+.desk-noise { z-index:3; pointer-events:none; opacity:.06; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.5' d='M0 0h180v180H0z'/%3E%3C/svg%3E"); }
+.desk-scene[data-state="MONITOR"] .desk-noise { display:none; } /* 疊加層壓在 CSS3D iframe 上會令屏幕內容變黑 */
+.desk-spotlight { position:fixed; inset:0; z-index:3; pointer-events:none; opacity:0; background:radial-gradient(var(--spot-radius,600px) at var(--x,50vw) var(--y,40vh),var(--spot-color,rgba(229,72,77,.06)),transparent 80%); transition:opacity 300ms; }
+.desk-spotlight[data-active="true"] { opacity:1; }
 .desk-monitor-frame { border:0; background:#e9e6dc; color:#20241f; }
 .desk-header { position:absolute; z-index:4; top:24px; left:28px; display:flex; align-items:center; gap:24px; }
 .desk-brand { color:var(--paper); font-family:var(--mono); font-size:12px; font-weight:bold; text-decoration:none; }
 .desk-header p { margin:0; color:var(--muted); font-family:var(--mono); font-size:10px; }
-.desk-loading { position:absolute; z-index:6; inset:0; display:grid; place-content:center; justify-items:center; gap:16px; background:#20241f; }
+.desk-loading { position:absolute; z-index:6; inset:0; display:grid; place-content:center; justify-items:center; gap:16px; background:#000; color:#fff; }
+.desk-loading.desk-error .desk-percent { display:none; }
+.desk-loading-out { opacity:0; pointer-events:none; transition:opacity 300ms ease-out; }
 .desk-loading p { font-family:var(--mono); font-size:12px; letter-spacing:.08em; }
-.desk-loader { width:42px; height:42px; border:1px solid #555b50; border-top-color:var(--gold); border-radius:50%; animation:desk-spin 1s linear infinite; }
-@keyframes desk-spin { to { transform:rotate(360deg); } }
+.desk-percent { color:#fff; font-family:var(--mono); font-size:clamp(40px,6vw,72px); letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+.desk-loader { --progress:0%; position:relative; display:block; width:min(280px,60vw); height:1px; background:#555b50; }
+.desk-loader i { position:absolute; inset:0 auto 0 0; width:var(--progress); background:#fff; }
 .desk-error { padding:32px; text-align:center; }
 .desk-error a { display:inline-flex; align-items:center; justify-content:center; padding:10px 18px; border:1px solid var(--gold); border-radius:4px; color:var(--gold); font-family:var(--mono); font-size:12px; }
 .desk-start { position:absolute; z-index:5; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; width:100%; border:0; background:#11131188; color:var(--paper); cursor:pointer; backdrop-filter:blur(3px); }

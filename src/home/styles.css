@@ -79,8 +79,11 @@ h3 { margin: 0; font-size: 18px; line-height: 1.4; }
 .tech-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .tech-list span { padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 10px; }
 .text-link { position: relative; width: fit-content; }
-.text-link::after { content: ""; position: absolute; right: 0; bottom: -2px; left: 0; height: 1px; background: currentColor; transform-origin: left; transition: transform 250ms ease; }
-.text-link:hover::after { transform: scaleX(.25); }
+.text-link::after { content: ""; position: absolute; right: 0; bottom: -2px; left: 0; height: 1px; background: currentColor; transform: scaleX(1); transform-origin: left; transition: transform 250ms ease; }
+@media (hover: hover) {
+  .text-link::after { transform: scaleX(0); }
+  .text-link:hover::after, .text-link:focus-visible::after, .project-item:hover .project-link::after { transform: scaleX(1); }
+}
 .project-link { display: inline-block; margin-top: 24px; color: var(--accent-dark); font-family: var(--mono); font-size: 12px; }
 .disclaimer { margin: 16px 0 0; color: var(--muted); font-size: 12px; }
 .project-thumb { width: 100%; height: auto; margin-top: 20px; opacity: .92; transition: transform 300ms, opacity 300ms; }
