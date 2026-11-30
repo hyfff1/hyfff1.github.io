@@ -83,6 +83,7 @@ test('desk loads the GLB desk scene, enters monitor by clicking the 3D monitor, 
 });
 
 test('3D objects drive coin, notebook and mug; footer keeps classic and language only', async ({ page }) => {
+  test.setTimeout(90000); // 三次點擊＋三次相機移動；軟件 GL 下渲染較慢
   await page.goto('/desk/');
   await page.waitForFunction(() => window.__DESK_READY__ === true);
   await page.getByRole('button', { name: 'Click anywhere to begin' }).click();
@@ -213,4 +214,10 @@ test('the monitor screen is really operable with the mouse in MONITOR state', as
   const icon = await page.frameLocator('.desk-monitor-frame').getByRole('button', { name: 'About me', exact: true }).boundingBox();
   await page.mouse.dblclick(icon.x + icon.width / 2, icon.y + icon.height / 2);
   await expect(page.frameLocator('.desk-monitor-frame').locator('.os-window[data-app="about"]')).toBeVisible();
+  // 回歸：疊加層（噪點 mix-blend-mode）曾令打開應用後整個屏幕變黑
+  const noise = await page.locator('.desk-noise').evaluate((el) => {
+    const c = getComputedStyle(el);
+    return { display: c.display, blend: c.mixBlendMode };
+  });
+  expect(noise.display === 'none' || noise.blend === 'normal').toBe(true);
 });

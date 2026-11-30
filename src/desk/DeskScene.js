@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { motion } from '../config/motion.js';
 import { createPlaceholderDesk } from './placeholder.js';
 import { loadOptionalDeskModel } from './model-loader.js';
+import { polishScene, setupRenderer } from './polish.js';
 
 export class DeskScene {
   constructor(canvas, cssRoot, { onAction = () => {}, onHover = () => {} } = {}) {
@@ -20,6 +21,7 @@ export class DeskScene {
     this.renderer.setSize(innerWidth, innerHeight);
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    setupRenderer(this.renderer, this.scene);
     this.cssRenderer = new CSS3DRenderer();
     this.cssRenderer.setSize(innerWidth, innerHeight);
     this.cssRenderer.domElement.className = 'desk-css-renderer';
@@ -42,10 +44,10 @@ export class DeskScene {
     this.controls.autoRotateSpeed = motion.desk.idle.orbitSpeed;
     this.controls.enabled = false;
 
-    this.scene.add(new THREE.HemisphereLight('#e7e2cf', '#272a24', 1.5));
-    const key = new THREE.DirectionalLight('#ffe3b0', 2.8);
+    this.scene.add(new THREE.HemisphereLight('#efe6d2', '#2a2b25', 1.0));
+    const key = new THREE.DirectionalLight('#ffe0ae', 2.6);
     key.position.set(-3, 6, 5); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024); this.scene.add(key);
+    key.shadow.mapSize.set(1024, 1024); this.scene.add(key); this.key = key;
     this.lampLight = new THREE.PointLight('#ffd092', 18, 7, 2);
     this.lampLight.position.set(2.1, 1.6, -0.45); this.scene.add(this.lampLight);
     this.createMonitor();
@@ -77,6 +79,7 @@ export class DeskScene {
       }
       this.steam.position.copy(model.steamAnchor.position);
       this.hits = ['monitor', 'hit_coin', 'hit_notebook', 'hit_mug', 'hit_lamp'].map((name) => model.root.getObjectByName(name));
+      if (source === 'glb') polishScene({ scene: this.scene, key: this.key, root: model.root });
       this.setState(this.state);
     }
     window.__DESK_MODEL_SOURCE__ = source;
