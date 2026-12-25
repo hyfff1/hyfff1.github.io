@@ -78,7 +78,7 @@
         },
         {
           "name": "AI Agents",
-          "items": "Natural-language workflows · Agent automation · Prompt design — see Video Automation"
+          "items": "Natural-language-to-SQL · Prompt design · LLM chatbot testing — see HKUST Bus Q&A Chatbot"
         }
       ]
     },
@@ -87,13 +87,14 @@
       "title": "Selected work",
       "items": [
         {
-          "date": "Aug 2026",
-          "type": "Internal decision tool",
+          "date": "Aug 2026 – Present",
+          "type": "Independent developer · Dingxi",
           "title": "Non-JUPAS Admissions Database",
           "bullets": [
-            "Cleaned and structured approx. 20,000 Telegram admissions records (2021-2026) into SQLite, covering university, programme, CGPA, and offer status.",
-            "Built an invite-gated Chinese natural-language query system with FastAPI and a read-only SQL layer; trialled by the advising team via a Cloudflare Tunnel.",
-            "Added sample-size, median, range, and trend views to make admissions comparisons more explainable."
+            "Built the advising team's admissions toolkit, now used by 5 advisers; preparing one student's application report fell from 5–6 hours to about 10 minutes.",
+            "Cleaned and structured approx. 20,000 historical admissions records (2021–2026) into SQLite, covering university, subject, CGPA, and outcome.",
+            "Built an invite-gated Chinese natural-language query system with FastAPI; a read-only layer accepts only a single SELECT or WITH statement.",
+            "Added sample-size, median, range, and trend views, so advice rests on how much data exists rather than on single cases."
           ]
         },
         {
@@ -103,15 +104,6 @@
           "bullets": [
             "Built a reusable Python and FFmpeg pipeline for vertical conversion, face masking, audio mixing, trimming, covers, and publishing copy.",
             "Reduced production time from 3 hours to 15 minutes per video while adding black-frame, blur, and audio checks."
-          ]
-        },
-        {
-          "date": "Feb 2025",
-          "type": "Virtual internship · Remote",
-          "title": "HSBC · Wealth and Personal Banking",
-          "bullets": [
-            "Completed a virtual-internship simulation focused on high-net-worth client service and investment recommendations.",
-            "Matched simulated client objectives, risk tolerance, and restrictions to suitable investment proposals."
           ]
         }
       ]
@@ -133,16 +125,16 @@
           "approach": "Automates weekly data collection, financially motivated factors, IC/IR analysis, rolling selection, and cost-aware backtests against VOO.",
           "metrics": [
             {
-              "label": "OOS mean IC (best factor)",
-              "value": "+0.058"
+              "label": "Held-out period, Apr 2025 – Nov 2026: annualised return vs VOO",
+              "value": "33.4% vs 27.5%"
             },
             {
-              "label": "Full-sample IR (low-vol factor)",
-              "value": "0.99"
+              "label": "Full sample, Nov 2022 – Nov 2026: annualised return vs VOO",
+              "value": "18.6% vs 19.2%"
             },
             {
-              "label": "OOS portfolio vs VOO",
-              "value": "+33.4% vs +27.5%"
+              "label": "Max drawdown, full sample",
+              "value": "-17.7%"
             }
           ],
           "tech": [
@@ -155,14 +147,14 @@
           "image": "/img/factor-report-thumb.webp"
         },
         {
-          "tag": "Data systems",
-          "title": "School Club Database System",
-          "problem": "Repetitive club statistics consumed time that could be spent on actual decisions.",
-          "approach": "Led a five-person team, designed core relational tables, and implemented CRUD, joins, and batch import/export in SQL.",
+          "tag": "LLM application · Team project",
+          "title": "HKUST Bus and Minibus Q&A Chatbot",
+          "problem": "How can riders get campus bus and minibus answers from a chatbot that does not guess outside its scope?",
+          "approach": "A team of five built the chatbot in Dify and RAGFlow, with an intent-split knowledge base and a scope guard for out-of-scope questions. I tested its answers, kept the team's test log, and wrote the final Test Results and Validation section.",
           "metrics": [
             {
-              "label": "Time per statistical task",
-              "value": "2h → 10min"
+              "label": "My role",
+              "value": "Testing"
             },
             {
               "label": "Team size",
@@ -170,9 +162,9 @@
             }
           ],
           "tech": [
-            "SQL",
-            "Database design",
-            "Data modelling"
+            "Dify",
+            "RAGFlow",
+            "LLM testing"
           ],
           "url": "",
           "image": ""
@@ -184,14 +176,14 @@
       "title": "Foundations",
       "items": [
         {
-          "date": "Expected 2029",
+          "date": "Sep 2026 – Jun 2029 (expected)",
           "school": "The Hong Kong University of Science and Technology",
-          "degree": "BEng in Decision Analytics · Relevant coursework: Probability, Statistics, Regression Analysis"
+          "degree": "BEng in Decision Analytics · Year 2 entry · Coursework: Probability for Engineers, Engineering Economics"
         },
         {
           "date": "Sep 2024 – Jun 2026",
           "school": "Hong Kong Community College (HKCC), PolyU",
-          "degree": "Associate in Statistics and Data Science (with Distinction) · CGPA 3.82 · Dean's List, Semesters One and Two 2025/26 · Coursework (all ≥ A-): Database Systems (A+), Data Structures (A+), Big Data Analytics, Applied Computing, Calculus & Linear Algebra, Math Methods, Regression, Probability & Statistics, Management Science, Accounting, Economics"
+          "degree": "Associate in Statistics and Data Science (with Distinction) · CGPA 3.82/4.30 · Dean's List, Semesters One and Two 2025/26 · Coursework (all A- or above): Database Systems (A+), Data Structures (A+), Big Data Analytics, Regression, Probability & Statistics, Calculus & Linear Algebra, Management Science, Accounting, Economics"
         }
       ]
     },
@@ -246,7 +238,7 @@
       "terminal": {
         "help": "help · about · projects · contact · clear · lang · sudo hire-eric",
         "about": "HKUST Decision Analytics student building data and AI-agent tools for finance.",
-        "projects": "US Equity Factor Research · Non-JUPAS Database · School Club Database",
+        "projects": "US Equity Factor Research · HKUST Bus Q&A Chatbot",
         "contact": "ab62211669@gmail.com · github.com/hyfff1",
         "lang": "Language switched.",
         "cleared": "Terminal cleared."
@@ -332,7 +324,7 @@
         },
         {
           "name": "AI Agent",
-          "items": "自然语言工作流 · Agent 自动化 · 提示设计 — 见短视频自动化"
+          "items": "自然语言转 SQL · 提示设计 · 大模型问答机器人测试 — 见科大校巴问答机器人"
         }
       ]
     },
@@ -341,13 +333,14 @@
       "title": "精选经历",
       "items": [
         {
-          "date": "2026 年 8 月",
-          "type": "内部决策工具",
+          "date": "2026 年 8 月 – 至今",
+          "type": "独立开发者 · 鼎熙",
           "title": "Non-JUPAS 升学数据库",
           "bullets": [
-            "清洗并整理约 20,000 条 Telegram 录取记录（2021–2026）并导入 SQLite，涵盖大学、学科、CGPA 和 Offer 状态等字段。",
-            "用 FastAPI 搭建带邀请码的中文自然语言查询系统，查询经只读 SQL 层执行；通过 Cloudflare Tunnel 供顾问团队试用。",
-            "加入样本量、中位数、范围和趋势视图，让升学比较更可解释。"
+            "搭建的工具现由 5 位顾问使用，准备一份学生申请报告的时间从五六个小时缩短到约 10 分钟。",
+            "清洗并整理约 20,000 条历年录取数据（2021–2026）存入 SQLite，涵盖大学、学科、CGPA 和录取结果。",
+            "用 FastAPI 搭建带邀请码的中文自然语言查询系统；只读执行层只接受单条 SELECT 或 WITH 语句。",
+            "加入样本量、中位数、范围和趋势视图，给建议时看数据有多少，而不是看个别案例。"
           ]
         },
         {
@@ -357,15 +350,6 @@
           "bullets": [
             "用 Python 和 FFmpeg 搭建可复用流水线，完成竖屏转换、人脸马赛克、混音、裁剪、封面和发布文案。",
             "把每条视频的制作时间从 3 小时降到 15 分钟，并加入黑屏、模糊和音轨自检。"
-          ]
-        },
-        {
-          "date": "2025 年 2 月",
-          "type": "虚拟实习 · 远程",
-          "title": "汇丰银行 · 财富管理及个人银行",
-          "bullets": [
-            "完成面向高净值客户服务与投资建议的虚拟实习模拟项目。",
-            "根据模拟客户的投资目标、风险承受能力和投资限制推荐合适方案。"
           ]
         }
       ]
@@ -387,16 +371,16 @@
           "approach": "每周自动下载数据，计算基于金融逻辑的因子，统计 IC/IR，滚动选择因子，并进行与 VOO 对比的含成本回测。",
           "metrics": [
             {
-              "label": "样本外平均 IC（最佳因子）",
-              "value": "+0.058"
+              "label": "留出区间 2025.04 – 2026.11：年化收益 vs VOO",
+              "value": "33.4% vs 27.5%"
             },
             {
-              "label": "全样本 IR（低波动因子）",
-              "value": "0.99"
+              "label": "全样本 2022.11 – 2026.11：年化收益 vs VOO",
+              "value": "18.6% vs 19.2%"
             },
             {
-              "label": "样本外组合 vs VOO",
-              "value": "+33.4% vs +27.5%"
+              "label": "全样本最大回撤",
+              "value": "-17.7%"
             }
           ],
           "tech": [
@@ -409,24 +393,24 @@
           "image": "/img/factor-report-thumb.webp"
         },
         {
-          "tag": "数据系统",
-          "title": "校园社团数据库系统",
-          "problem": "重复的社团统计工作占用了本可用于决策的时间。",
-          "approach": "带领 5 人团队设计核心关系表，用 SQL 实现增删改查、关联查询和批量导入导出。",
+          "tag": "大模型应用 · 团队项目",
+          "title": "科大校巴 / 小巴问答机器人",
+          "problem": "怎样让同学问到校巴和小巴的信息，又不让机器人在范围之外乱答？",
+          "approach": "5 人团队用 Dify 和 RAGFlow 搭建，按提问意图拆分知识库，并加入范围守卫，超出范围的问题不作答。我负责测试机器人的回答、记录团队测试日志，并撰写最终提交中的「测试结果与验证」部分。",
           "metrics": [
             {
-              "label": "每项统计耗时",
-              "value": "2 小时 → 10 分钟"
+              "label": "我的角色",
+              "value": "测试与验证"
             },
             {
               "label": "团队人数",
-              "value": "5 人"
+              "value": "5"
             }
           ],
           "tech": [
-            "SQL",
-            "数据库设计",
-            "数据建模"
+            "Dify",
+            "RAGFlow",
+            "大模型测试"
           ],
           "url": "",
           "image": ""
@@ -438,14 +422,14 @@
       "title": "学习经历",
       "items": [
         {
-          "date": "预计 2029 年毕业",
+          "date": "2026 年 9 月 – 2029 年 6 月（预计）",
           "school": "香港科技大学",
-          "degree": "决策分析工程学士 · 相关课程：概率、统计、回归分析"
+          "degree": "决策分析工学学士 · 二年级入学 · 课程：Probability for Engineers、Engineering Economics"
         },
         {
           "date": "2024 年 9 月 – 2026 年 6 月",
           "school": "香港专上学院（HKCC · 理大）",
-          "degree": "统计与数据科学副学士（优异成绩毕业）· CGPA 3.82 · 2025/26 学年第一、二学期院长嘉许名单 · 课程（全部 ≥ A-）：数据库系统（A+）、数据结构（A+）、大数据分析、应用计算、微积分与线性代数、数学方法、回归分析、概率与统计、管理科学、会计、经济"
+          "degree": "统计与数据科学副学士（优异成绩毕业）· CGPA 3.82/4.30 · 2025/26 学年第一、二学期院长荣誉榜 · 课程（均 ≥ A-）：数据库系统（A+）、数据结构（A+）、大数据分析、回归分析、概率与统计、微积分与线性代数、管理科学、会计、经济学"
         }
       ]
     },
@@ -500,7 +484,7 @@
       "terminal": {
         "help": "help · about · projects · contact · clear · lang · sudo hire-eric",
         "about": "香港科技大学决策分析学生，用数据和 AI Agent 做更好的金融决策。",
-        "projects": "美股因子研究 · Non-JUPAS 数据库 · 校园社团数据库",
+        "projects": "美股因子研究 · 科大校巴问答机器人",
         "contact": "ab62211669@gmail.com · github.com/hyfff1",
         "lang": "语言已切换。",
         "cleared": "终端已清空。"
