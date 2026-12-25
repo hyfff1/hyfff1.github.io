@@ -2,7 +2,7 @@
 """Generate public/models/desk.glb — original low-poly desk scene.
 
 Coordinates, anchors and camera markers mirror src/desk/placeholder.js so the
-GLB is a drop-in replacement for the procedural placeholder (see AGENTS.md §8).
+GLB is a drop-in replacement for the procedural placeholder (see src/desk/placeholder.js).
 No third-party assets, no brand logos. Run: python scripts/build-desk-model.py
 """
 import json
