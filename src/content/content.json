@@ -50,7 +50,7 @@
         {
           "id": "bars",
           "label": "03 · Data",
-          "caption": "A US-equity factor study that updates itself every week."
+          "caption": "A US-equity factor study, built to be rerun every week."
         },
         {
           "id": "surface",
@@ -122,19 +122,19 @@
           "tag": "Quantitative research",
           "title": "US Equity Factor Research Pipeline",
           "problem": "How can weekly factor research stay reproducible, cost-aware, and honest about out-of-sample performance?",
-          "approach": "Automates weekly data collection, financially motivated factors, IC/IR analysis, rolling selection, and cost-aware backtests against VOO.",
+          "approach": "Scores 63 large US stocks on five price factors and backtests the top 15 against VOO after costs. A check of the first version found three mistakes, in factor direction, t-statistics and trading costs. They are now fixed, covered by tests, and rerun on four years of prices.",
           "metrics": [
             {
-              "label": "Large US stocks scored each week",
-              "value": "63"
+              "label": "Annualised return vs VOO, Dec 2022 – Dec 2026, after costs",
+              "value": "14.0% vs 17.5%"
             },
             {
-              "label": "Price factors",
-              "value": "5"
+              "label": "Factors that are statistically significant",
+              "value": "0 of 5"
             },
             {
-              "label": "Backtest results",
-              "value": "Recalculating"
+              "label": "Worst fall (Sharpe ratio 0.84)",
+              "value": "-18.1%"
             }
           ],
           "tech": [
@@ -144,7 +144,7 @@
             "Backtest"
           ],
           "url": "https://github.com/hyfff1/quant-factor-weekly",
-          "image": ""
+          "image": "/img/factor-report-thumb.webp"
         },
         {
           "tag": "LLM application · Team project",
@@ -296,7 +296,7 @@
         {
           "id": "bars",
           "label": "03 · 数据",
-          "caption": "每周自动更新的美股因子研究。"
+          "caption": "可以每周重跑的美股因子研究。"
         },
         {
           "id": "surface",
@@ -368,19 +368,19 @@
           "tag": "量化研究",
           "title": "美股因子研究流水线",
           "problem": "怎样让每周因子研究可复现、计入成本，并诚实面对样本外表现？",
-          "approach": "每周自动下载数据，计算基于金融逻辑的因子，统计 IC/IR，滚动选择因子，并进行与 VOO 对比的含成本回测。",
+          "approach": "用五个价格因子给 63 只美国大盘股打分，持有前 15 只，扣除成本后和 VOO 比较。检查第一版时发现三个错误：因子方向、t 值和交易成本。现在都已改正，写了测试，并用四年真实价格重跑。",
           "metrics": [
             {
-              "label": "每周打分的美国大盘股",
-              "value": "63"
+              "label": "2022.12 – 2026.12 扣成本后年化收益 vs VOO",
+              "value": "14.0% vs 17.5%"
             },
             {
-              "label": "价格因子",
-              "value": "5"
+              "label": "统计上显著的因子",
+              "value": "0 / 5"
             },
             {
-              "label": "回测结果",
-              "value": "重算中"
+              "label": "最大回撤（夏普 0.84）",
+              "value": "-18.1%"
             }
           ],
           "tech": [
@@ -390,7 +390,7 @@
             "回测"
           ],
           "url": "https://github.com/hyfff1/quant-factor-weekly",
-          "image": ""
+          "image": "/img/factor-report-thumb.webp"
         },
         {
           "tag": "大模型应用 · 团队项目",
