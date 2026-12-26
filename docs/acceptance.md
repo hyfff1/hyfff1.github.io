@@ -129,7 +129,7 @@
 - **已驗證** hover 標籤改為跟隨指標（金框深底）；狀態離開 DESK 時自動隱藏；截圖 `artifacts/desk-1440.png`、`desk-monitor.png` 已親自查看。
 - **已驗證** 修復 `hit_lamp` 群組從不可點：`pick()` 改遞迴相交並向上解析至命名命中節點。
 - **已驗證** report app 改 iframe 嵌入真實週報 `public/report/index.html`（來源 `quant-factor-weekly` 2026-11-29 本地 pipeline 輸出，26 KiB 自包含）；Playwright 斷言 iframe src 與報告標題「美股因子周报」。
-- **已驗證** education 補入 CV 真實內容（中英）：HKCC CGPA 3.82、Dean's List 2025/26 兩學期、全部 ≥ A- 課程清單；HKUST 學位名稱當時按 CV 原文寫，之後已確認筆誤並在提交 `8f98c2b` 改為「Decision Analytics」。
+- **已驗證** education 補入 CV 真實內容（中英）：HKCC CGPA 3.83（2026-12-26 更正）、Dean's List 2025/26 兩學期、全部 ≥ A- 課程清單；HKUST 學位名稱當時按 CV 原文寫，之後已確認筆誤並在提交 `8f98c2b` 改為「Decision Analytics」。
 - **已驗證** `public/models/desk.glb` 程序化生成並實測載入（見上方「模型狀態」）；`scripts/capture-hero.mjs` 同步改為 3D 點擊進入 MONITOR。
 - **未驗證** Blender 烘焙貼圖、Draco、真實裝置 FPS；未 commit、未推送、未發布。
 
