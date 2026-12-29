@@ -135,7 +135,7 @@ for (const mode of ['mobile', 'reduced-motion', 'no-webgl']) {
     });
     await page.goto('/desk/');
     await page.waitForURL(/\/#about$/);
-    expect(requests.some((url) => /three|DeskScene/.test(url))).toBe(false);
+    expect(requests.some((url) => /DeskScene|desk\.glb/.test(url))).toBe(false);
   });
 }
 

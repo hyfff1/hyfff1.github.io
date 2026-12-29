@@ -1,0 +1,32 @@
+[
+  {
+    "name": "yuefan-planner",
+    "url": "https://github.com/hyfff1/yuefan-planner",
+    "description": "",
+    "language": "TypeScript",
+    "homepage": "",
+    "pushed": "2026-12-29",
+    "title": "随便吧 · 专治微信群全员“我都随便”",
+    "summary": "面向微信群分享的零注册、松林青瓷极简风多人约饭与聚会决策工具，运行在 Cloudflare Workers + D1 上，24 小时云端在线。"
+  },
+  {
+    "name": "finbert-earnings-sentiment",
+    "url": "https://github.com/hyfff1/finbert-earnings-sentiment",
+    "description": "",
+    "language": "Python",
+    "homepage": "",
+    "pushed": "2026-12-25",
+    "title": "FinBERT earnings sentiment",
+    "summary": "Does the tone of an earnings release, read by an AI language model, predict the stock's return? It explains the jump at the next open, and nothing after it."
+  },
+  {
+    "name": "quant-factor-weekly",
+    "url": "https://github.com/hyfff1/quant-factor-weekly",
+    "description": "",
+    "language": "Python",
+    "homepage": "",
+    "pushed": "2026-12-25",
+    "title": "quant-factor-weekly",
+    "summary": "Weekly factor research on 63 large US stocks. The program downloads five years of daily prices, scores every stock on five price factors, backtests an equal-weight portfolio of the top 15 against VOO (an S&P 500…"
+  }
+]

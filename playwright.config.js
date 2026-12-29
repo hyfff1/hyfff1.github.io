@@ -11,6 +11,8 @@ export default defineConfig({
     viewport: { width: 1440, height: 1000 },
     headless: true,
     screenshot: 'only-on-failure',
+    // Set CHROME_PATH to use a browser that is already installed.
+    launchOptions: { executablePath: process.env.CHROME_PATH || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] },
   },
   webServer: {
     command: 'npm run dev -- --host 127.0.0.1 --port 4173',

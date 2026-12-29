@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 for (const [name, path, ready] of [
-  ['home', '/?capture=1', 'window.__HERO_READY__ === true'],
+  ['home', '/', 'window.__SCENE__?.ready === true'],
+  ['case', '/work/factor-research/', 'document.readyState === "complete"'],
   ['desk', '/desk/', 'window.__DESK_READY__ === true'],
   ['os', '/os/', 'window.__OS_READY__ === true'],
 ]) {

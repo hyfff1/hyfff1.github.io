@@ -13,6 +13,6 @@ export const shouldUseStatic3D = () => isReducedMotion() || isMobile() || !hasWe
 
 export function isMotionEnabled(id, env = { reducedMotion: false }) {
   if (env.reducedMotion || (typeof window !== 'undefined' && isReducedMotion())) return false;
-  const family = { G: 'global', H: 'hero', M: 'body', D: 'desk', O: 'os' }[id[0]];
+  const family = { G: 'global', D: 'desk', O: 'os' }[id[0]];
   return Boolean(family) && motion.registry[id]?.enabled !== false;
 }

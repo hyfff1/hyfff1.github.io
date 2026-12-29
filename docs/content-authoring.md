@@ -1,3 +1,5 @@
+> 2026-12-29：首頁文字改在 `src/content/home.js`，項目頁改在 `src/content/cases.js`（見 README 的「Where to change things」）。下文的 `content.json` 只供 3D 書桌與 LWF-OS 使用，姓名、郵箱、連結仍從它讀取。
+
 # 新增 Project 與 Experience
 
 ## 唯一入口

@@ -1,43 +1,25 @@
-// Central motion registry. IDs match docs/motion-spec.md.
+// Animation settings in one place. Numbered ids belong to the desk and the in-browser desktop; see docs/motion-spec.md.
 export const motion = {
   global: {
     smoothScroll: { lerp: 0.1 }, // G1
-    pageFade: { durationMs: 300 }, // G2
     cursor: { ringLag: 0.15, hoverScale: 2.2 }, // G3
     spotlight: { radiusPx: 600, alpha: 0.06, color: '#e5484d' }, // G4
     reducedMotion: { query: '(prefers-reduced-motion: reduce)' }, // G5
   },
   hero: {
-    theme: 'dark',
-    heightVh: 500, // H1
-    chapters: { coin: [0, 0.2], network: [0.2, 0.45], bars: [0.45, 0.7], surface: [0.7, 0.9], exit: [0.9, 1] }, // H1
-    particles: { desktop: 4000, low: 1500, sizePx: 2, lowFps: 45, lowCores: 4 }, // H2
-    coin: {
-      tiltDamping: 0.075, tiltMax: [0.2, 0.26], idleSpin: 0.055, roughness: 0.24,
-      metalness: 0.96, color: '#d9b46a', paper: '#f3efe4', bg: '#101310', accent: '#e5484d',
-      radius: 1.48, thickness: 0.14, rimRadius: 1.47, rimTube: 0.022, worldX: 1.05,
-      float: 0.025, breakStart: 0.12,
-      cameraZ: [7.6, 8.4, 9.2, 8.2, 8.8],
-    }, // H3/H4 Mint 金屬鑄造
-    parallax: { max: 0.15, damping: 0.05 }, // H4
-    scrubSec: 1, // H5
-    morph: { stagger: 0.3, ease: 'power2.inOut' }, // H6
-    network: { nodes: 40, k: 4, rewire: 0.1, hopDelayMs: 120, infected: '#e5484d', autoplayAt: 0.3, seed: 42 }, // H7
-    bars: { cols: 8, rows: 6, hoverLift: 0.15, curveStart: 0.62 }, // H8
-    surface: { grid: 60, ballRollMs: 2000, ripple: 0.05, pointerBoost: 1.9, pointerRadius: 0.9, pointerFollow: 0.12 }, // H9（鼠標附近起伏 = ripple × (1 + pointerBoost)，上限仍 < 0.15）
-    exit: { distance: 3 }, // H10
-    static: { mobileMaxPx: 767 }, // H11
-    navigation: { jumpSec: 1.2, hintPeriodSec: 1.6, captionMs: 400 }, // H12
+    static: { mobileMaxPx: 767 }, // phones: the 3D desk falls back to its plain view
   },
-  body: {
-    layout: { breakpointPx: 1024, columns: '5fr 7fr', gapPx: 64 }, // M1
-    navigation: { durationMs: 200, linePx: 32, activeLinePx: 64, rootMargin: '-45% 0px -50% 0px' }, // M2
-    hover: { durationMs: 200, arrowMs: 150, opacity: 0.5, arrowOffsetPx: 2 }, // M3
-    reveal: { durationMs: 500, staggerMs: 60, offsetPx: 12, threshold: 0.15, ease: 'cubic-bezier(.2,.7,.2,1)' }, // M4
-    count: { durationMs: 800 }, // M5
-    underline: { durationMs: 250 }, // M6
-    language: { fadeMs: 150 }, // M7
-    thumbnail: { scale: 1.03, durationMs: 300, opacity: 0.92 }, // M8
+  // The network on the home page. See src/scene.
+  scene: {
+    nodes: { full: 540, lite: 190 },
+    dpr: { full: 2, lite: 1.5 },
+    fov: 35, distance: 9, fog: [7.6, 12.6],
+    introSec: 1.6, // nodes gather when the page opens
+    stagger: 0.34, arc: 1.1, // how loosely nodes leave and arrive
+    follow: 7, // how fast the picture catches up with the scroll position
+    pointer: { tilt: [0.22, 0.14], radius: 0.09, push: 0.035 },
+    pulse: { reach: 160, hopSec: 0.075, lifeSec: 2.4 },
+    slowFrameMs: 30,
   },
   desk: {
     loading: { minMs: 800, timeoutMs: 20000 }, // D1
@@ -65,8 +47,6 @@ export const motion = {
   },
   registry: Object.fromEntries([
     ...Array.from({ length: 5 }, (_, i) => `G${i + 1}`),
-    ...Array.from({ length: 12 }, (_, i) => `H${i + 1}`),
-    ...Array.from({ length: 8 }, (_, i) => `M${i + 1}`),
     ...Array.from({ length: 12 }, (_, i) => `D${i + 1}`),
     ...Array.from({ length: 8 }, (_, i) => `O${i + 1}`),
   ].map((id) => [id, { enabled: id !== 'G3' }])),
