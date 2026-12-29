@@ -22,7 +22,23 @@ function measure() {
   travel = html.classList.contains('pinned') ? Math.max(0, track.scrollWidth - innerWidth) : 0;
   document.querySelector('.journey').style.setProperty('--travel', `${travel}px`);
   stops = measureStops();
+  if (scene) scene.rooms = isNarrow() ? measureRooms() : null;
   onScroll();
+}
+
+/**
+ * On upright phones the network sits above or below the words, never behind them.
+ * Returns the free space for each shape while its section is held: [top, bottom] in pixels from the top of the screen.
+ */
+function measureRooms() {
+  const bar = document.querySelector('.bar').offsetHeight;
+  const rooms = { venn: [document.querySelector('.hero-in').getBoundingClientRect().bottom + scrollY + 34, document.querySelector('.stick').offsetHeight - 30] };
+  document.querySelectorAll('.act').forEach((act) => {
+    const stick = act.querySelector('.stick'), text = stick.querySelector('.act-text') || stick.firstElementChild;
+    const top = stick.offsetHeight - parseFloat(getComputedStyle(stick).paddingBottom) - text.offsetHeight;
+    rooms[act.dataset.scene] = [bar + 10, top - 16];
+  });
+  return rooms;
 }
 
 function onScroll() {
@@ -59,6 +75,7 @@ async function startScene() {
     scene = new NetworkScene(canvas, { curve, narrow, lite: narrow || matchMedia('(pointer: coarse)').matches, labels: [...document.querySelectorAll('[data-anchor]')], sample });
     canvas.addEventListener('webglcontextlost', (event) => { event.preventDefault(); fallBack(); });
     if (new URLSearchParams(location.search).has('quality')) scene.fixedQuality = true;
+    if (narrow) scene.rooms = measureRooms();
     window.__SCENE__ = scene;
   } catch (error) { console.warn('3D is not available here, showing the static pictures.', error); fallBack(); }
 }

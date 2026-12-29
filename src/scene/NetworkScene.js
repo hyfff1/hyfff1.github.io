@@ -27,6 +27,12 @@ export class NetworkScene {
     this.canvas = canvas; this.lite = lite; this.narrow = isNarrow; this.labels = labels; this.sample = sample;
     this.n = lite ? cfg.nodes.lite : cfg.nodes.full;
     this.formations = buildFormations(this.n, curve, { narrow: isNarrow });
+    this.rooms = null;
+    this.extents = Object.fromEntries(Object.entries(this.formations).map(([name, f]) => {
+      let low = Infinity, high = -Infinity;
+      for (let i = 1; i < this.n * 3; i += 3) { low = Math.min(low, f.pos[i]); high = Math.max(high, f.pos[i]); }
+      return [name, { low, high }];
+    }));
     this.renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
     this.pixelRatio = Math.min(devicePixelRatio || 1, lite ? cfg.dpr.lite : cfg.dpr.full);
     this.scene = new Scene();
@@ -116,8 +122,8 @@ export class NetworkScene {
     const [vx, vy] = curvePoint(curve.voo.at(-1), 1);
     return {
       'venn-0': [VENN_CENTRES[0][0], VENN_CENTRES[0][1] + 1.32, 0],
-      'venn-1': [VENN_CENTRES[1][0] - 0.5, VENN_CENTRES[1][1] - 1.34, 0],
-      'venn-2': [VENN_CENTRES[2][0] + 0.5, VENN_CENTRES[2][1] - 1.44, 0],
+      'venn-1': [VENN_CENTRES[1][0] - (this.narrow ? 1 : 0.5), VENN_CENTRES[1][1] - 1.34, 0],
+      'venn-2': [VENN_CENTRES[2][0] + (this.narrow ? 0.9 : 0.5), VENN_CENTRES[2][1] - 1.44, 0],
       'finance-portfolio': [px, py - (this.narrow ? 0.5 : 0.24), 0.42],
       'finance-voo': [vx, vy + 0.24, -0.42],
     };
@@ -159,9 +165,21 @@ export class NetworkScene {
     if (this.pulses.length > 3) this.pulses.shift();
   }
 
+  /** Centres a shape in its free space, [top, bottom] in pixels, and shrinks it if it would not fit. With no room at all it fades back behind the words. */
+  placeIn(room, name, l) {
+    const s = l.s * this.fit;
+    if (!room) return { y: l.y * this.halfHeight, s };
+    if (room[1] - room[0] < 60) return { y: l.y * this.halfHeight, s, dim: 0.18 };
+    const unit = 2 * this.halfHeight / this.height;
+    const { low, high } = this.extents[name];
+    const size = Math.min(s, (room[1] - room[0]) * unit / ((high - low) * 1.06));
+    return { s: size, y: this.halfHeight - (room[0] + room[1]) / 2 * unit - size * (high + low) / 2 };
+  }
+
   layoutAt(name, hold) {
     const l = this.layouts[name];
-    return { x: l.x * this.halfWidth, y: l.y * this.halfHeight, s: l.s * this.fit, rx: l.rx, ry: mix(l.ry[0], l.ry[1], hold), sway: l.sway, spin: (l.spin || 0) * hold, opacity: l.opacity };
+    const { y, s, dim = 1 } = this.placeIn(this.rooms?.[name], name, l);
+    return { x: l.x * this.halfWidth, y, s, rx: l.rx, ry: mix(l.ry[0], l.ry[1], hold), sway: l.sway, spin: (l.spin || 0) * hold, opacity: dim * (Array.isArray(l.opacity) ? mix(l.opacity[0], l.opacity[1], hold) : l.opacity) };
   }
 
   tick(time) {

@@ -183,6 +183,16 @@ html:not(.scene) .act .still { width: min(640px, 90%); height: auto; margin: 8px
   .ways > div { grid-template-columns: 84px 1fr; }
 }
 
+/* Small phones: fewer lines, so the network keeps a place of its own. */
+@media (orientation: portrait) and (max-width: 500px) and (max-height: 640px) {
+  .hero { padding-top: calc(var(--bar) + 12px); }
+  .who { margin-bottom: 12px; } .hero h1 { font-size: clamp(27px, 8.8vw, 34px); }
+  .hero-lead { margin-top: 12px; font-size: 16px; line-height: 1.45; } .hero .actions { margin-top: 16px; gap: 8px; flex-wrap: nowrap; }
+  .hero .btn { min-height: 44px; padding-inline: 14px; font-size: 14px; white-space: nowrap; }
+  .scene .topics { display: none; }
+  .act h3 { font-size: 30px; } .act-body { font-size: 15px; line-height: 1.5; }
+}
+
 /* Phones held sideways: side by side, with only the lines that matter. */
 @media (orientation: landscape) and (max-height: 480px) {
   .hero { padding-block: calc(var(--bar) + 4px) 8px; }
