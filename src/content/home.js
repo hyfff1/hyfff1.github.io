@@ -1,5 +1,6 @@
 // Text for the home page and the project pages, in both languages.
-// Rule: every fact here comes from content.json, the two résumés, or a public repository's README.
+// Rule: every fact here comes from content.json, the two résumés, a public repository's README,
+// or a document Eric has shown (award record, course project slides).
 // Interests and goals are labelled as such. Nothing is written as experience unless it happened.
 // Name, email and links come from content.json; the 3D desk and /os/ read content.json only.
 
@@ -29,9 +30,10 @@ export const home = {
       ],
       facts: [
         { label: 'Education', rows: ['BEng in Decision Analytics, HKUST, 2026 to 2029 (expected)', 'Associate in Statistics and Data Science with Distinction, HKCC (PolyU), 2024 to 2026'] },
-        { label: 'Current focus', rows: ['Captain of a five-person team in the FrontierOR Challenge 2026, on AI agents for optimisation', 'Greater Bay Area Fintech Talent Initiative 2026', 'A WeChat mini program for the admissions system, not launched yet'] },
+        { label: 'Current focus', rows: ['Captain of a five-person team in the FrontierOR Challenge 2026, on AI agents for optimisation', 'Greater Bay Area Fintech Talent Initiative 2026', 'The 2nd Hong Kong quantitative trading competition, with a team', 'A WeChat mini program for the admissions system, not launched yet'] },
         { label: 'Career interests', rows: ['FinTech and AI', 'Financial engineering', 'Investment banking'] },
         { label: 'Tools I use', rows: ['Python (pandas, NumPy, PyTorch), SQL and SQLite, FastAPI, Excel, Git, R, C++'] },
+        { label: 'Awards', rows: ['Dean’s List, HKCC, both semesters of 2025/26', 'Merit award, Hint Fiction Writing Competition, HKCC, February 2025', 'Recommendation award, 9th inter-school micro-fiction awards (陳贊一博士聯校微型小說創作獎), in secondary school, for the story 《兩株小草》'] },
         { label: 'Languages', rows: ['Cantonese (native), Mandarin, English'] },
       ],
     },
@@ -55,7 +57,7 @@ export const home = {
         },
         {
           id: 'banking', scene: 'skyline', side: 'left', name: 'Investment Banking', state: 'An interest for now',
-          body: 'I want to understand how companies are valued, bought and funded. I have no deal or valuation work to show yet. The closest things behind me are courses in engineering economics and accounting.',
+          body: 'I want to understand how companies are valued, bought and funded. The closest work I have is a financial appraisal of a light-rail link to HKUST, where I presented the data and the HK$5.9 billion capital cost. It is project appraisal, not deal work.',
           caption: 'An abstract skyline. Unlike the other two shapes, it does not stand for any work of mine.',
           topicsLabel: 'Interested in', topics: ['Valuation', 'M&A', 'Financial analysis', 'Capital markets'],
         },
@@ -69,6 +71,7 @@ export const home = {
       more: [
         { title: 'HKUST Bus and Minibus Q&A Chatbot', slug: 'bus-chatbot', status: 'Completed', text: 'A team of five built it in Dify and RAGFlow. I tested its answers, kept the test log and wrote the validation section.' },
         { title: 'FrontierOR Challenge 2026', status: 'In progress', text: 'Team SimplexFlow, five members. As captain I designed how the team works with AI agents: one shared agent spec and six task-specific prompts. Contest rounds start in January 2027.' },
+        { title: 'Light Rail to HKUST: Financial Appraisal', status: 'Completed', text: 'A five-person course project. I presented the data and the capital cost: 39 labelled inputs, half of them our own assumptions. Fares would cover 1.5% of the yearly cost, so we advised against building it now.' },
         { title: 'Daily Short-Video Automation', status: 'Completed', text: 'A Python and FFmpeg pipeline for conversion, face masking, audio, trimming and covers. It cut production from 3 hours to 15 minutes per video.' },
       ],
       github: {
@@ -87,6 +90,7 @@ export const home = {
         { when: 'Nov – Dec 2026', what: 'GREEN@COMMUNITY', where: 'Community environmental programme', note: 'Proposed sending trucks by need, from past collection weights and smart-bin data, to cut half-empty trips.' },
         { when: '2026, in progress', what: 'Greater Bay Area Fintech Talent Initiative', where: 'Convened by the HKMA, hosted by Bloomberg', note: 'Selected after interview.' },
         { when: 'Dec 2026 – Present', what: 'FrontierOR Challenge 2026', where: 'Team SimplexFlow', note: 'Team captain. AI agents for optimisation problems.' },
+        { when: 'Dec 2026 – Present', what: '2nd Hong Kong quantitative trading competition', where: 'Team entry', note: 'Entered. No result yet.' },
       ],
     },
     contact: {
@@ -123,9 +127,10 @@ export const home = {
       ],
       facts: [
         { label: '教育', rows: ['香港科技大学，决策分析工学学士，2026 至 2029（预计）', '香港专上学院（理大），统计与数据科学副学士，优异成绩毕业，2024 至 2026'] },
-        { label: '目前在做', rows: ['FrontierOR 2026 运筹优化 AI 智能体挑战赛，5 人队队长', '大湾区金融科技人才计划 2026', '升学系统的微信小程序，还没上线'] },
+        { label: '目前在做', rows: ['FrontierOR 2026 运筹优化 AI 智能体挑战赛，5 人队队长', '大湾区金融科技人才计划 2026', '第二届香港量化交易比赛，团队参赛', '升学系统的微信小程序，还没上线'] },
         { label: '职业兴趣', rows: ['金融科技与 AI', '金融工程', '投资银行'] },
         { label: '常用工具', rows: ['Python（pandas、NumPy、PyTorch）、SQL 与 SQLite、FastAPI、Excel、Git、R、C++'] },
+        { label: '奖项', rows: ['香港专上学院院长荣誉榜，2025/26 学年两个学期', 'Hint Fiction 写作比赛优异奖，香港专上学院，2025 年 2 月', '第九届陈赞一博士联校微型小说创作奖推荐奖，中学时期，作品《两株小草》'] },
         { label: '语言', rows: ['粤语（母语）、普通话、英语'] },
       ],
     },
@@ -149,7 +154,7 @@ export const home = {
         },
         {
           id: 'banking', scene: 'skyline', side: 'left', name: '投资银行', state: '目前是兴趣',
-          body: '我想弄懂公司怎样估值、并购和融资。目前还没有交易或估值方面的作品可以展示，最接近的是修过的工程经济学和会计课程。',
+          body: '我想弄懂公司怎样估值、并购和融资。目前最接近的作品是一份科大轻铁的财务评估，我负责讲数据和 59 亿港元的建造成本。它是项目评估，不是并购交易。',
           caption: '抽象的城市天际线。和前两个形状不同，它不代表我的任何作品。',
           topicsLabel: '感兴趣的主题', topics: ['估值', '并购', '财务分析', '资本市场'],
         },
@@ -163,6 +168,7 @@ export const home = {
       more: [
         { title: '科大校巴 / 小巴问答机器人', slug: 'bus-chatbot', status: '已完成', text: '5 人团队用 Dify 和 RAGFlow 搭建。我负责测试回答、记录测试日志，并撰写测试与验证部分。' },
         { title: 'FrontierOR 2026 挑战赛', status: '进行中', text: 'SimplexFlow 队，5 人。我是队长，设计了全队和 AI Agent 协作的方式：一份统一的 Agent 规范，加 6 套分题型 Prompt。正式赛 2027 年 1 月开始。' },
+        { title: '科大轻铁财务评估', status: '已完成', text: '5 人课程项目。我负责讲数据和建造成本：39 个输入都标明来源，其中一半是我们自己的假设。票价收入只够每年成本的 1.5%，所以我们建议现在不要建。' },
         { title: '每日短视频自动化', status: '已完成', text: '用 Python 和 FFmpeg 完成竖屏转换、人脸马赛克、混音、裁剪和封面，每条视频的制作时间从 3 小时降到 15 分钟。' },
       ],
       github: {
@@ -181,6 +187,7 @@ export const home = {
         { when: '2026.11 – 2026.12', what: '綠在區區', where: '社区环保项目', note: '提出按量派车：用过往回收重量和智能回收箱数据决定去哪里收，减少空车。' },
         { when: '2026，进行中', what: '大湾区金融科技人才计划', where: '金管局召集，Bloomberg 主办', note: '经面试入选。' },
         { when: '2026.12 – 至今', what: 'FrontierOR 2026 挑战赛', where: 'SimplexFlow 队', note: '队长，用 AI 智能体解运筹优化问题。' },
+        { when: '2026.12 – 至今', what: '第二届香港量化交易比赛', where: '团队参赛', note: '已报名，还没有成绩。' },
       ],
     },
     contact: {
